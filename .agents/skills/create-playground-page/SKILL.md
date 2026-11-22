@@ -152,6 +152,12 @@ built-in default changes.
     styles in scoped CSS.
 13. If `preview_start` exits with "Another Nuxt dev server is already
     running", don't kill that server. `navigate` the pane to its URL.
+14. The docs app's styles reach a playground page: Tailwind's reset (button
+    fonts and borders, `h1` weight, `line-height`) and the `body` colour and
+    font smoothing. A page that must look exact sets those on its own root.
+    Name its `@layer`s with a prefix, since a layer called `base` merges with
+    Tailwind's. Write a root reset as `:where(.root, .root *)` so it doesn't
+    outrank element rules.
 
 # Verification
 
