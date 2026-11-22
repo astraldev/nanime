@@ -94,11 +94,24 @@ export type WaapiTweenParams = {
 } & Record<string, WaapiTimelineFrame | WaapiTimelinePosition | WaapiTimelineEase | undefined>
 
 /**
+ * The way the playhead was moving when it crossed a callback.
+ */
+export type WaapiTimelineDirection = 'forward' | 'backward'
+
+/**
+ * A callback function that receives the direction, or an object with a
+ * function per direction. A missing direction does nothing.
+ */
+export type WaapiTimelineCallbackFn
+  = | ((direction: WaapiTimelineDirection) => void)
+    | { forward?: () => void, backward?: () => void }
+
+/**
  * A function to run when the playhead crosses `at`.
  */
 export interface WaapiTimelineCallback {
   /** Runs once each time the playhead crosses `at`. */
-  fn: () => void
+  fn: WaapiTimelineCallbackFn
   /** @default 0 */
   at?: WaapiTimelinePosition
 }
@@ -106,7 +119,7 @@ export interface WaapiTimelineCallback {
 /**
  * A callback function, or an object with `fn` and `at`.
  */
-export type WaapiTimelineCallbackInput = (() => void) | WaapiTimelineCallback
+export type WaapiTimelineCallbackInput = WaapiTimelineCallbackFn | WaapiTimelineCallback
 
 /**
  * Defaults applied to every tween that does not set its own.
@@ -127,6 +140,12 @@ export interface WaapiTimelineDefaults {
 export type WaapiTimelineFill = 'auto' | 'none' | 'forwards' | 'both'
 
 /**
+ * Which resting position of the timeline stops applying its values to the
+ * elements.
+ */
+export type WaapiTimelineReleaseAt = 'start' | 'end' | 'both'
+
+/**
  * Options for `createWaapiTimeline()` and `useWaapiTimeline()`.
  */
 export interface WaapiTimelineOptions {
@@ -143,6 +162,14 @@ export interface WaapiTimelineOptions {
    */
   fill?: WaapiTimelineFill
   /**
+   * Stop the timeline from applying its values while it rests at its start,
+   * its end, or both. The elements then show their own CSS, or whatever
+   * another timeline sets on the same property. Playing again applies the
+   * values again.
+   * @default undefined, the timeline keeps applying its values at rest
+   */
+  releaseAt?: WaapiTimelineReleaseAt
+  /**
    * Return `true` to make `play()` and `reverse()` jump to the destination.
    * @default () => false
    */
@@ -151,6 +178,11 @@ export interface WaapiTimelineOptions {
    * Called when `isRunning` changes.
    */
   onRunningChange?: (running: boolean) => void
+  /**
+   * Called when the timeline plays forward to its end and stops. Reduced
+   * motion calls it after the jump to the end.
+   */
+  onComplete?: () => void
 }
 
 export interface WaapiTimelineMembers<Self, Running, Target> {

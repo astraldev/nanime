@@ -3,7 +3,9 @@ export { useWaapiTimeline } from './useWaapiTimeline'
 export type {
   WaapiTimeline,
   WaapiTimelineCallback,
+  WaapiTimelineCallbackFn,
   WaapiTimelineCallbackInput,
+  WaapiTimelineDirection,
   WaapiTimelineDefaults,
   WaapiTimelineDomTarget,
   WaapiTimelineEase,
@@ -14,6 +16,7 @@ export type {
   WaapiTimelinePair,
   WaapiTimelinePosition,
   WaapiTimelineRange,
+  WaapiTimelineReleaseAt,
   WaapiTimelineStops,
   WaapiTimelineTarget,
   WaapiTimelineValue,

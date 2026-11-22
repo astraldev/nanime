@@ -1,7 +1,7 @@
 import { buildTimeline, type TimelineAnimationEase } from './build'
 import { layoutTimeline, type RegisteredEntry, type ResolvedCallback, type TimelineLayout } from './layout'
 import { fail, warnEmptyAutoplay } from './report'
-import type { WaapiTimeline, WaapiTimelineOptions, WaapiTimelineTarget } from './types'
+import type { WaapiTimeline, WaapiTimelineCallbackFn, WaapiTimelineDirection, WaapiTimelineOptions, WaapiTimelineTarget } from './types'
 
 type Status = 'idle' | 'running' | 'paused' | 'finished'
 
@@ -16,6 +16,20 @@ function resolveElements(target: WaapiTimelineTarget): Element[] {
   if (resolved instanceof Element) return [resolved]
 
   return Array.from(new Set(Array.from(resolved)))
+}
+
+function directionName(direction: Direction): WaapiTimelineDirection {
+  return direction === 1 ? 'forward' : 'backward'
+}
+
+function toHandler(fn: WaapiTimelineCallbackFn): ((direction: WaapiTimelineDirection) => void) | null {
+  if (typeof fn === 'function') return fn
+  if (typeof fn !== 'object' || fn === null) return null
+
+  return (direction) => {
+    if (direction === 'forward') fn.forward?.()
+    else fn.backward?.()
+  }
 }
 
 /**
@@ -124,6 +138,8 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
       cursor = end
       stopLoop()
       setStatus('finished')
+      releaseAtRest()
+      if (direction === 1) options.onComplete?.()
     }
 
     // registrations freeze on the first build; cancel() keeps them
@@ -134,6 +150,19 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
   function applyRate(): void {
     for (const animation of animations) animation.playbackRate = direction
     if (clock) clock.playbackRate = direction
+  }
+
+  function releaseAtRest(): void {
+    const at = options.releaseAt
+    if (!at || status === 'running') return
+
+    const time = playhead()
+    const atStart = time <= 0 && (at === 'start' || at === 'both')
+    const atEnd = time >= length && (at === 'end' || at === 'both')
+    if (!atStart && !atEnd) return
+
+    // the clock stays, so the playhead keeps its position
+    for (const animation of animations) animation.cancel()
   }
 
   function pauseAll(): void {
@@ -160,14 +189,14 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
     if (!crossed.length) return
 
     crossed.sort((a, b) => (a.time - b.time) * next)
-    for (const callback of crossed) callback.fn()
+    for (const callback of crossed) callback.fn(directionName(next))
   }
 
   function fireAll(next: Direction): void {
     if (!callbacks.length) return
 
     const all = [...callbacks].sort((a, b) => (a.time - b.time) * next)
-    for (const callback of all) callback.fn()
+    for (const callback of all) callback.fn(directionName(next))
   }
 
   function tick(): void {
@@ -240,6 +269,7 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
   function start(): void {
     if (!clock) {
       setStatus('finished')
+      if (direction === 1) options.onComplete?.()
       return
     }
 
@@ -257,6 +287,7 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
     build()
     if (!clock) {
       setStatus('finished')
+      if (next === 1) options.onComplete?.()
       return
     }
 
@@ -270,6 +301,8 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
     fireAll(next)
 
     setStatus('finished')
+    releaseAtRest()
+    if (next === 1) options.onComplete?.()
   }
 
   function startIn(next: Direction): void {
@@ -337,6 +370,7 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
     // resume only inside the timeline; the ends are settled states
     if (wasRunning && target > 0 && target < length) start()
     else setStatus(target >= length ? 'finished' : 'paused')
+    releaseAtRest()
   }
 
   function cancelAction(): void {
@@ -403,14 +437,14 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
     },
     callback(input, at) {
       if (!canRegister('callback')) return timeline
-      const fn = typeof input === 'function' ? input : input.fn
-      const position = typeof input === 'function' ? at : input.at
-      if (typeof fn !== 'function') {
-        fail(new Error('createWaapiTimeline: callback() needs a function.'))
+      const wrapped = typeof input !== 'object' || input === null || !('fn' in input)
+      const handler = toHandler(wrapped ? input : input.fn)
+      if (!handler) {
+        fail(new Error('createWaapiTimeline: callback() needs a function or a { forward, backward } object.'))
         return timeline
       }
 
-      record({ kind: 'callback', fn, at: position })
+      record({ kind: 'callback', fn: handler, at: wrapped ? at : input.at })
       return timeline
     },
 
@@ -445,7 +479,10 @@ export function createWaapiTimeline(options: WaapiTimelineOptions = {}): WaapiTi
 
       // the finish event can still be queued; settle the boundary first
       const time = playhead()
-      if (status === 'running' && (time >= length || time <= 0)) setStatus('finished')
+      if (status === 'running' && (time >= length || time <= 0)) {
+        setStatus('finished')
+        if (direction === 1 && time >= length) options.onComplete?.()
+      }
 
       if (direction === 1) startIn(-1)
       else startIn(1)
