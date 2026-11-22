@@ -55,6 +55,11 @@ function withPrefix(name: string, prefix: string) {
   return `${verb}${word}${name.slice(verb.length)}`
 }
 
+function docsLink(url: string, label: string) {
+  if (!process.stdout.isTTY || process.env.CI) return url
+  return `\u001B]8;;${url}\u001B\\${label}\u001B]8;;\u001B\\`
+}
+
 function aliasFor(name: string, aliases: ModuleOptions['aliases']) {
   if (aliases === true) return withPrefix(name, 'Anime')
   if (typeof aliases === 'string') return aliases ? withPrefix(name, aliases) : undefined
@@ -168,8 +173,8 @@ export default defineNuxtModule<ModuleOptions>({
             }
             const winner = sameName.reduceRight((best, other) => (other.priority ?? 1) > (best.priority ?? 1) ? other : best)
             const sources = [...new Set(others.map(other => `\`${label(other.from)}\``))].join(', ')
-            const gets = isNanime(winner) ? 'nanime\'s' : `\`${label(winner.from)}\`'s`
-            lines.push(`  - \`${entry.name}\` is also auto-imported from ${sources}. The app gets ${gets}. \`aliases: true\` renames nanime's to \`${aliasFor(entry.name, true)}\`.`)
+            const gets = isNanime(winner) ? 'that of nanime' : `that of \`${label(winner.from)}\``
+            lines.push(`  - \`${entry.name}\` is also auto-imported from ${sources}, so auto-imports will be ${gets}.`)
           }
           if (warned || !lines.length) return
           warned = true
@@ -177,6 +182,7 @@ export default defineNuxtModule<ModuleOptions>({
             'Other auto-imports use the same names as nanime composables:',
             ...lines,
             'Set `nanime.aliases` to rename them, or import the one you need explicitly.',
+            `You can change this in \`nuxt.config.ts\`. See ${docsLink('https://nanimejs.netlify.app/guides/configuration#fix-auto-import-name-clashes', 'Fix auto-import name clashes')}`,
           ].join('\n'))
         })
       })
