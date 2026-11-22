@@ -3,7 +3,7 @@ name: nanime
 description: |
   Build animations in a Nuxt app with nanime, the Nuxt module wrapping Anime.js v4.
   Use when animating elements, text, SVG or scroll in Nuxt: useAnimate, useWaapiAnimate,
-  useAnimatable, useAnimeTimeline, useDraggable, useSplitText, useScrambleText,
+  useAnimatable, useAnimeTimeline, useAnimeTimer, useDraggable, useSplitText, useScrambleText,
   useAnimeScroll, useAnimeLayout, <AnimeTransition>, <AnimeTransitionGroup>,
   <AnimeLayoutGroup>, transition styles, component defaults, provideAnimeDefaults,
   the #nanime/* aliases, the experimental useWaapiTimeline from
@@ -26,6 +26,7 @@ or transition CSS. The effect almost always has a nanime path.
 |---|---|---|
 | Animating elements, refs, arrays, plain objects | `useAnimate` (`useWaapiAnimate` for the Web Animations API) | [use-animate.md](references/composables/use-animate.md) |
 | Values set imperatively at speed (cursor follow, live counter) | `useAnimatable` | |
+| Callbacks on a loop or delay, no targets | `useAnimeTimer` | |
 | Sequencing | `useAnimeTimeline` | [use-anime-timeline.md](references/composables/use-anime-timeline.md) |
 | Native WAAPI clock, state toggles, callbacks | `useWaapiTimeline` (experimental, `#nanime/experimental`) | [use-waapi-timeline.md](references/composables/use-waapi-timeline.md) |
 | SVG draw, morph and motion path | `#nanime/proxies/svg` inside `useAnimate` or `useAnimeTimeline` | [use-anime-timeline.md](references/composables/use-anime-timeline.md) |
@@ -39,10 +40,12 @@ or transition CSS. The effect almost always has a nanime path.
 | App-wide defaults, presets, `provideAnimeDefaults` | `app.config.ts` | [defaults.md](references/guides/defaults.md) |
 | Reduced motion | `nanime.reducedMotion` | [accessibility.md](references/guides/accessibility.md) |
 | Testing an animation without a browser | | [verifying.md](references/guides/verifying.md) |
+| Removed or deprecated Anime.js bindings (string easings, `createSpring`, v3 keyframes) | | [removed-and-deprecated.md](references/guides/removed-and-deprecated.md) |
 
-`useWaapiAnimate` and `useAnimatable` have no page of their own here. Read
-their docs pages: https://nanimejs.netlify.app/composables/use-waapi-animate and
-https://nanimejs.netlify.app/composables/use-animatable.
+`useWaapiAnimate`, `useAnimatable` and `useAnimeTimer` have no page of their own
+here. Read their docs pages: https://nanimejs.netlify.app/composables/use-waapi-animate,
+https://nanimejs.netlify.app/composables/use-animatable and
+https://nanimejs.netlify.app/composables/use-anime-timer.
 
 A `useAnimatable` setter retargets from the current value and restarts the
 tween from its first frame, so speed does not carry over between calls. For
