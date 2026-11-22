@@ -140,6 +140,31 @@ the timeline does, and an overshooting curve such as `back` or `elastic` can
 make it jump slightly. Callbacks still run at their set times.
 
 
+## Several timelines on one element
+
+Each timeline owns its own browser animations, and they stay applied after
+the timeline finishes or sits at `0` after a `reverse()`. When two timelines
+animate the same property, the one built last wins, including while it is
+only holding a value, so a rested timeline can cover one that is playing and
+nothing moves, with no error.
+
+- Cancel a timeline once it rests where it should no longer apply:
+  `watch(timeline.isRunning, running => { if (!running && timeline.currentTime === 0) timeline.cancel() }, { flush: 'sync' })`.
+  One that must hold its end value, such as an "on" state, is released only
+  after its `reverse()` finishes.
+- To hand a property from one timeline to another, `cancel()` the old one in
+  the same tick as the new `play()`. No frame is drawn between the two calls.
+- `seek(duration)` on a timeline that has not played builds it and holds the
+  end value, so it can stand in for a timeline that already ran.
+- A motion that is the same both ways is one timeline: `play()`, then
+  `reverse()`. Set `ease: { forward, reverse }` with the mirrored curve, or the
+  way back runs on the wrong one. The mirror of quad-out
+  (`cubic-bezier(0.333, 0.667, 0.667, 1)`) is
+  `cubic-bezier(0.333, 0, 0.667, 0.333)`.
+- Values chosen at random on each run cannot go into a timeline, because
+  registration freezes at the first build. Split the sequence into timelines
+  and start each from a callback or a timer.
+
 ## Callbacks
 
 `callback(fn, at?)` and `callback({ fn, at })` run when the playhead crosses
@@ -147,6 +172,19 @@ the time. They run in reverse order when the timeline plays backward. A
 pause flushes up to the pause time, and the clock's finish flushes to its
 end. `seek()` does not run callbacks. Reduced motion runs every callback
 once without the loop.
+
+`fn` receives `'forward'` or `'backward'`. For an effect meant for one
+direction, pass `{ forward, backward }` instead of a function and leave the
+other out. A callback runs on a frame, so a timeline started from it begins up
+to one frame late.
+
+The `releaseAt: 'start' | 'end' | 'both'` option stops a resting timeline from
+applying its values at that position, so two timelines on one property no
+longer cover each other. It replaces calling `cancel()` from an `isRunning`
+watcher. Playing again applies the values again.
+
+The `onComplete` option runs when the timeline plays forward to its end and
+stops. Playing backward to `0` and `seek()` do not call it.
 
 Callbacks use one `requestAnimationFrame` loop. In a hidden tab the loop
 pauses, so they run together on the next frame or when the clock ends.
@@ -162,6 +200,27 @@ setting unless you pass `isReducedMotion`. Call `cancel()` when you are done.
 `useWaapiTimeline()` adds the mount queue, Vue targets and a reactive
 `isRunning` ref.
 
+
+## Recreating CSS keyframes and loops
+
+- A CSS `@keyframes` with per-keyframe easing is one tween per segment, each
+  with its own `at`, `duration` and `ease`. Write the offsets as percentages of
+  one loop length (`at: (from / 100) * loop`), and put a hold at the start in
+  the first tween's `from`, which applies at build. No hold tween is needed.
+- There is no `loop`. To repeat, restart when the clock stops:
+  `watch(timeline.isRunning, running => { if (!running && looping.value) timeline.restart() })`.
+  Pause by clearing the flag first, or the watcher restarts it.
+- `fill` tweens blend in sRGB like CSS, so a colour flash matches a CSS
+  original with no workaround. `useAnimate` needs one.
+- `translate` and `scale` work on SVG child elements, so a part can live in its
+  own `<svg>`. A `<mask>` defined in one svg applies from the others.
+- CSS `translate`, `rotate` and `scale` apply before `transform`, in that
+  order. A part that animates `scale` and keeps a percent offset in
+  `transform` has the offset scaled; an offset that must stay unscaled goes in
+  the `translate` property.
+- To compare with a CSS original, pause both and compare `getBoundingClientRect()`
+  per frame. CSS animations need `getAnimations({ subtree: true })`, or only the
+  element's own animations pause.
 
 ## Not supported
 
