@@ -17,18 +17,19 @@ interface NavLink {
 
 const groups: NavGroup[] = [
   { label: 'Get Started', paths: ['/getting-started/introduction', '/getting-started/installation'] },
-  { label: 'Guides', paths: ['/guides/configuration', '/guides/defaults', '/guides/presets', '/guides/performance', '/guides/accessibility', '/guides/vue'] },
-  { label: 'Animate', paths: ['/composables/introduction', '/composables/composable-lifecycle', '/composables/use-animate', '/composables/use-waapi-animate', '/composables/use-animatable', '/composables/use-anime-timeline', '/composables/use-waapi-timeline', '/composables/use-split-text', '/composables/use-scramble-text', '/composables/utilities'] },
-  { label: 'Transitions', paths: ['/components/transition', '/components/transition-group', '/components/transition-styles'] },
+  { label: 'Guides', paths: ['/composables/introduction', '/composables/composable-lifecycle', '/composables/utilities', '/guides/configuration', '/guides/defaults', '/guides/presets', '/guides/performance', '/guides/accessibility', '/guides/vue'], collapsed: true },
+  { label: 'Animate', paths: ['/composables/use-animate', '/composables/use-waapi-animate', '/composables/use-animatable', '/composables/use-anime-timeline', '/composables/use-waapi-timeline', '/composables/use-anime-timer', '/composables/use-split-text', '/composables/use-scramble-text', '/composables/use-anime-layout'] },
   { label: 'Interaction', paths: ['/composables/use-draggable', '/composables/use-anime-scroll'] },
-  { label: 'Layout', paths: ['/components/layout-group', '/composables/use-anime-layout'] },
+  { label: 'Components', paths: ['/components/transition', '/components/transition-group', '/components/transition-styles', '/components/layout-group', '/components/draggable'] },
   { label: 'Reference', paths: ['/comparisons/vs-nuxt-modules', '/comparisons/vs-vue-packages'], collapsed: true },
 ]
+
+const changeBadges = ['New', 'Updated']
 
 const changelogPath = '/changes/changelog'
 
 const labelOverrides: Record<string, string> = {
-  '/composables/introduction': 'Overview',
+  '/composables/introduction': 'Composables overview',
 }
 
 const route = useRoute()
@@ -63,7 +64,10 @@ const resolved = computed(() => {
     .filter(item => !item.children?.length && !mapped.has(item.path))
     .map(item => item.path)
   const all = unmapped.length ? [...groups, { label: 'More', paths: unmapped, collapsed: true }] : groups
-  return all.map(group => ({ label: group.label, links: group.paths.flatMap(toLink) }))
+  return all.map((group) => {
+    const links = group.paths.flatMap(toLink)
+    return { label: group.label, links, badge: changeBadges.find(badge => links.some(link => link.badge === badge)) }
+  })
 })
 
 const filtering = computed(() => query.value.trim().length > 0)
@@ -135,6 +139,14 @@ const isOpen = (label: string) => filtering.value || open.value.includes(label)
           @click="toggle(group.label)"
         >
           <span>{{ group.label }}</span>
+          <UBadge
+            v-if="group.badge && !isOpen(group.label)"
+            :label="group.badge"
+            :color="group.badge === 'Updated' ? 'neutral' : 'primary'"
+            size="sm"
+            variant="soft"
+            class="ms-auto me-2 shrink-0"
+          />
           <UIcon
             name="i-lucide-chevron-right"
             class="size-3.5 shrink-0 transition-transform"
@@ -170,6 +182,7 @@ const isOpen = (label: string) => filtering.value || open.value.includes(label)
               <UBadge
                 v-if="link.badge"
                 :label="link.badge"
+                :color="link.badge === 'Updated' ? 'neutral' : 'primary'"
                 size="sm"
                 variant="soft"
                 class="ms-auto shrink-0 font-sans"
