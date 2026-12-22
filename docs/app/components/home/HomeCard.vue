@@ -20,14 +20,14 @@ function onPointerMove(event: PointerEvent) {
 <template>
   <NuxtLink
     :to="props.to"
-    class="group relative isolate flex flex-col gap-3 rounded-md bg-elevated/40 p-6 pr-12 backdrop-blur-sm transition-colors hover:bg-elevated/70"
+    class="group relative isolate flex min-w-0 flex-col gap-3 px-6 py-8 pr-12 transition-colors hover:bg-elevated/40 lg:px-8 lg:py-10"
     :target="props.external ? '_blank' : undefined"
     :rel="props.external ? 'noopener' : undefined"
     @pointermove="onPointerMove"
   >
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 rounded-md text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      class="pointer-events-none absolute inset-0 -z-10 text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       style="background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in oklab, currentColor 16%, transparent), transparent 70%)"
     />
     <span
@@ -45,10 +45,10 @@ function onPointerMove(event: PointerEvent) {
       class="text-[1.05rem] font-medium text-highlighted"
       :class="{ 'font-mono': /^(use|<)/.test(props.name) }"
     >{{ props.name }}</span>
-    <span class="max-w-[44ch] text-base/[1.7] text-muted"><slot mdc-unwrap="p" /></span>
+    <span class="max-w-[44ch] text-base/[1.7] text-muted has-[pre]:max-w-none"><slot mdc-unwrap="p" /></span>
     <UIcon
       name="i-ph-arrow-up-right"
-      class="absolute top-6 right-6 size-4.5 -translate-x-1.5 translate-y-1.5 text-primary opacity-0 transition group-hover:translate-0 group-hover:opacity-100"
+      class="absolute top-8 right-6 lg:top-10 size-4.5 -translate-x-1.5 translate-y-1.5 text-primary opacity-0 transition group-hover:translate-0 group-hover:opacity-100"
     />
   </NuxtLink>
 </template>

@@ -1,22 +1,63 @@
 <script setup lang="ts">
-const box = useTemplateRef('box')
-useAnimate(box, { x: 160, alternate: true, loop: true })
+import { stagger } from '#nanime/utils'
+
+const features = [
+  { icon: 'i-ph-download-simple-fill', title: 'Auto-imported', text: 'Use it without an import' },
+  { icon: 'i-ph-hard-drives-fill', title: 'SSR-safe', text: 'Waits for the DOM' },
+  { icon: 'i-ph-lightning-fill', title: 'Reactive', text: 'Rebuilds when a ref changes' },
+  { icon: 'i-ph-broom-fill', title: 'Cleans up', text: 'Reverts on unmount' },
+]
+
+const modes = [
+  { label: 'One by one', gap: 150 },
+  { label: 'All at once', gap: 0 },
+]
+
+const icons = useTemplateRef('icons')
+const gap = ref(150)
+
+useWaapiAnimate(icons, () => ({
+  rotate: [0, -20, 16, -10, 0, 0, 0, 0, 0],
+  delay: stagger(gap.value),
+  duration: 2000,
+  loop: true,
+}))
 </script>
 
 <template>
-  <div class="flex flex-col overflow-hidden rounded-md border border-muted">
-    <div class="flex items-center gap-1.5 border-b border-muted bg-default h-12 px-4 text-sm/6 text-default">
-      <UIcon
-        name="i-ph-play"
-        class="size-4 shrink-0"
-      />
-      <span>Preview</span>
+  <div class="flex flex-col gap-8 px-6 py-8 lg:px-8 lg:py-10">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <button
+        v-for="mode in modes"
+        :key="mode.label"
+        type="button"
+        class="demo-button"
+        :class="{ 'demo-button-active': gap === mode.gap }"
+        :aria-pressed="gap === mode.gap"
+        @click="gap = mode.gap"
+      >
+        {{ mode.label }}
+      </button>
     </div>
-    <div class="flex flex-1 items-center bg-muted px-6 py-6">
-      <div
-        ref="box"
-        class="size-12 rounded-md bg-primary"
-      />
-    </div>
+    <ul class="my-0! grid list-none gap-3 ps-0! sm:grid-cols-2">
+      <HomeToast
+        v-for="{ icon, title, text } in features"
+        :key="title"
+        :title="title"
+        :text="text"
+      >
+        <template #icon>
+          <span
+            ref="icons"
+            class="grid origin-top"
+          >
+            <UIcon
+              :name="icon"
+              class="size-5"
+            />
+          </span>
+        </template>
+      </HomeToast>
+    </ul>
   </div>
 </template>
