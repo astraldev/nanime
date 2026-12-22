@@ -1,6 +1,6 @@
 # Nanime — Nuxt + Anime.js Module
 
-Nuxt module (`nanime`) wrapping [Anime.js v4](https://animejs.com/) with Vue 3 reactivity. Auto-imports composables and registers the transition components.
+Nuxt module (`nanime`) wrapping [Anime.js v5](https://animejs.com/) with Vue 3 reactivity. Auto-imports composables and registers the transition components.
 
 ## Quick Reference
 

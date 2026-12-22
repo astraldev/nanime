@@ -1,6 +1,6 @@
 ---
 title: nanime
-description: 'Anime.js v4 for Nuxt: SSR-safe, auto-imported composables and transitions for animation, scroll, drag and text'
+description: 'Anime.js v5 for Nuxt: SSR-safe, auto-imported composables and transitions for animation, scroll, drag and text'
 seo:
   title: Anime.js Composables for Nuxt and Vue 3
 ---
@@ -10,7 +10,7 @@ seo:
 
 ::home-hero
 ---
-eyebrow: AnimeJS v4 for Nuxt and Vue
+eyebrow: AnimeJS v5 for Nuxt and Vue
 install: pnpx nuxt module add nanime
 pitch: Use AnimeJS functions and utilities directly in component setup without using onMounted and other lifecycle hooks.
 title: Anime.js composables for Nuxt

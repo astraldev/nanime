@@ -1,7 +1,7 @@
 ---
 name: nanime
 description: |
-  Build animations in a Nuxt app with nanime, the Nuxt module wrapping Anime.js v4.
+  Build animations in a Nuxt app with nanime, the Nuxt module wrapping Anime.js v5.
   Use when animating elements, text, SVG or scroll in Nuxt: useAnimate, useWaapiAnimate,
   useAnimatable, useAnimeTimeline, useAnimeTimer, useDraggable, useSplitText, useScrambleText,
   useAnimeScroll, useAnimeLayout, <AnimeTransition>, <AnimeTransitionGroup>,

@@ -6,7 +6,7 @@
 [![Nuxt][nuxt-src]][nuxt-href]
 [![release nanime][release-src]][release-href]
 
-`nanime` lets you use [Anime.js](https://animejs.com/) v4 in Nuxt through composables. You call them in `setup()` like any other composable, and they wait for the element to mount, skip the server render, and clean up when the component goes away.
+`nanime` lets you use [Anime.js](https://animejs.com/) v4 / v5 in Nuxt through composables. You call them in `setup()` like any other composable, and they wait for the element to mount, skip the server render, and clean up when the component goes away.
 
 - Animate elements, text, SVG, drag and scroll with ten composables, one of them experimental.
 - Pass a `ref` or a getter, and the animation rebuilds when it changes.
