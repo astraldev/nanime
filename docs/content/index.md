@@ -118,6 +118,10 @@ to: /composables/introduction
     ::::home-card{name="<AnimeLayoutGroup />" to="/components/layout-group"}
     A component form of `useAnimeLayout` that animates its children's layout changes
     ::::
+
+    ::::home-card{name="<AnimeDraggable />" to="/components/draggable"}
+    Make each item in a `v-for` draggable, with an optional handle and container
+    ::::
   :::
 ::
 

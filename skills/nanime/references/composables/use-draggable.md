@@ -4,7 +4,7 @@ Docs: https://nanimejs.netlify.app/composables/use-draggable
 
 ## Draggable list items
 
-Give each item its own component, with `useDraggable` inside it. To drop
+Use [`<AnimeDraggable>`](../components/draggable.md), one per item. To drop
 an item out of the list, hide its handle with `v-if` inside an
 `<AnimeTransition>` and remove it from the array only in `@after-leave`.
 `useDraggable` reverts its draggable when the component unmounts, and the

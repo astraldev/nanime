@@ -5,7 +5,7 @@ description: |
   Use when animating elements, text, SVG or scroll in Nuxt: useAnimate, useWaapiAnimate,
   useAnimatable, useAnimeTimeline, useAnimeTimer, useDraggable, useSplitText, useScrambleText,
   useAnimeScroll, useAnimeLayout, <AnimeTransition>, <AnimeTransitionGroup>,
-  <AnimeLayoutGroup>, transition styles, component defaults, provideAnimeDefaults,
+  <AnimeLayoutGroup>, <AnimeDraggable>, transition styles, component defaults, provideAnimeDefaults,
   the #nanime/* aliases, the experimental useWaapiTimeline from
   #nanime/experimental, and nanime/vue for a Vue app without Nuxt. Also use when an effect seems to need raw animejs, GSAP or CSS
   transition classes. Most mistakes here do not throw; they animate the wrong thing.
@@ -33,7 +33,7 @@ or transition CSS. The effect almost always has a nanime path.
 | Scroll-driven animation | `useAnimeScroll` | [use-anime-scroll.md](references/composables/use-anime-scroll.md) |
 | Text split into lines, words, chars | `useSplitText` | [use-split-text.md](references/composables/use-split-text.md) |
 | Scrambling or revealing text | `useScrambleText` | [use-scramble-text.md](references/composables/use-scramble-text.md) |
-| Dragging with snap, bounds, axis locks | `useDraggable` | [use-draggable.md](references/composables/use-draggable.md), including draggable list items |
+| Dragging with snap, bounds, axis locks | `<AnimeDraggable>` for `v-for` items, `useDraggable` for one element | [draggable.md](references/components/draggable.md), [use-draggable.md](references/composables/use-draggable.md) |
 | `v-if` / `v-show` / keyed enter and leave, crossfades | `<AnimeTransition>` | [transition.md](references/components/transition.md), [transition-styles.md](references/components/transition-styles.md) |
 | `v-for` add, remove, reorder, stagger | `<AnimeTransitionGroup>` | [transition-group.md](references/components/transition-group.md) |
 | Mounted elements changing position or size (FLIP) | `<AnimeLayoutGroup>`, or `useAnimeLayout` to `await` it | [layout-group.md](references/components/layout-group.md), [use-anime-layout.md](references/composables/use-anime-layout.md) |

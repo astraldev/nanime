@@ -8,7 +8,7 @@ Nuxt module (`nanime`) wrapping [Anime.js v5](https://animejs.com/) with Vue 3 r
 |---|---|
 | Module entry | `src/module.ts` |
 | Composables | `src/runtime/app/composables/` |
-| Components | `src/runtime/app/components/` (`AnimeTransition`, `AnimeTransitionGroup`, `AnimeLayoutGroup`) |
+| Components | `src/runtime/app/components/` (`AnimeTransition`, `AnimeTransitionGroup`, `AnimeLayoutGroup`, `AnimeDraggable` with `AnimeDraggableHandle` and `AnimeDraggableContainer`) |
 | Component defaults | `app.config.ts` `nanime.components` (`transition`, `transitionGroup`, `layoutGroup`), scoped via `provideAnimeDefaults()`; resolved in `src/runtime/app/utils/component-defaults.ts` (prop > provider > app config > built-in) |
 | Public API (`#nanime/*` aliases) | `src/runtime/app/public/` (`types.ts`, `utils.ts`, `easings.ts`, `proxies/`) |
 | Internal helpers | `src/runtime/app/utils/` (`targets.ts`, `proxy/`, `instance/`, `vue-helpers.ts`) |
