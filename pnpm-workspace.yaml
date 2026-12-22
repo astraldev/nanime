@@ -3,23 +3,23 @@ packages:
   - docs
 
 overrides:
-  # GHSA-g7r4-m6w7-qqqr, via docus > @nuxt/fonts > fontless
-  esbuild: ^0.28.1
+  # GHSA-mhqm-9wj8-w7r4 and 21 more fixed in tar 8, via nitropack > @vercel/nft
+  '@mapbox/node-pre-gyp>tar': ^8.0.2
 
 catalogs:
   # Nuxt core — shared by the module (root) and the docs site
   nuxt:
     '@nuxt/eslint-config': ^1.17.0
-    '@nuxt/kit': ~4.6.4
-    '@nuxt/module-builder': ^1.0.3
-    '@nuxt/schema': ~4.6.4
-    '@nuxt/test-utils': ^4.4.0
-    '@types/node': ^26.6.6
-    '@vueuse/core': ^15.0.0
-    '@vueuse/nuxt': ^15.0.0
-    nuxt: ~4.6.4
+    '@nuxt/kit': ~4.7.1
+    '@nuxt/module-builder': 2.0.0-alpha.2
+    '@nuxt/schema': ~4.7.1
+    '@nuxt/test-utils': ^4.5.0
+    '@types/node': ^26.6.12
+    '@vueuse/core': ^15.1.0
+    '@vueuse/nuxt': ^15.1.0
+    nuxt: ~4.7.1
     typescript: ~5.9.3
-    vue: ^3.5.45
+    vue: ^3.5.48
 
   # Everything else the module depends on
   runtime:
@@ -27,32 +27,16 @@ catalogs:
     defu: ^6.1.7
 
   tooling:
-    '@vue/test-utils': ^2.5.1
+    '@vue/test-utils': ^2.6.0
     changelogen: ^0.6.2
-    eslint: ^10.14.0
-    jsdom: ^31.0.0
-    lefthook: ^2.2.2
-    '@tsdown/css': ^0.23.7
-    tsdown: ^0.23.7
+    eslint: ^10.17.0
+    jsdom: ^31.3.0
+    lefthook: ^2.3.3
+    '@tsdown/css': ^0.23.11
+    tsdown: ^0.23.11
     unrun: ^0.3.1
-    vitest: ^5.1.0
-    vue-tsc: ^3.3.14
-
-# Upstream mismatches with no fixed release yet
-peerDependencyRules:
-  allowedVersions:
-    # @nuxt/module-builder ships vue-sfc-transformer 0.2 against mkdist's 0.1 peer
-    mkdist>vue-sfc-transformer: '0.2'
-    # nuxt-component-meta (docus) pins older copies of these optional unctx peers
-    unctx>unplugin: '2'
-    unctx>oxc-parser: '0.139'
-
-# Nuxt modules add these to vite.optimizeDeps.include, resolved from the app root
-publicHoistPattern:
-  - '@vue/devtools-core'
-  - '@vue/devtools-kit'
-  - remark-emoji
-  - remark-mdc
+    vitest: ^5.1.2
+    vue-tsc: ^3.4.4
 
 allowBuilds:
   '@parcel/watcher': true
