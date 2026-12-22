@@ -84,7 +84,7 @@ to: /getting-started/installation#use-with-ai-agents
 label: Composables
 title: A composable for each AnimeJS API
 why: Each one starts when the component mounts and cleans up when it unmounts
-link-label: All 11 composables
+link-label: All composables
 to: /composables/introduction
 ---
   :::home-cards
