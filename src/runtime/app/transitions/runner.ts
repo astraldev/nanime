@@ -75,7 +75,7 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
       const animation = waapi.animate(el, {
         ...params,
         onComplete(self) {
-          params.onComplete?.(self)
+          params.onComplete?.call(self, self)
           end()
         },
       })
@@ -86,11 +86,11 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
     return animate(el, {
       ...params,
       onComplete(self) {
-        params.onComplete?.(self)
+        params.onComplete?.call(self, self)
         end()
       },
       onPause(self) {
-        params.onPause?.(self)
+        params.onPause?.call(self, self)
         if (self.cancelled) end()
       },
     })
