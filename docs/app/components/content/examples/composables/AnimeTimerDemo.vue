@@ -21,8 +21,8 @@ function setDuration(value: number) {
 }
 
 const actions = computed<ExampleAction[]>(() => [
-  { label: 'Pause', run: timer.pause },
-  { label: 'Resume', run: timer.resume },
+  { label: 'Pause', run: () => timer.pause() },
+  { label: 'Resume', run: () => timer.resume() },
   { label: '5s loop', run: () => setDuration(5000), active: duration.value === 5000 },
   { label: '10s loop', run: () => setDuration(10000), active: duration.value === 10000 },
 ])
