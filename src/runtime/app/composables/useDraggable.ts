@@ -1,5 +1,5 @@
 import { tryOnScopeDispose, useMounted, warnOutsideComponent } from '../utils/vue-helpers'
-import { nextTick, shallowRef, watch, watchPostEffect } from 'vue'
+import { computed, nextTick, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 import { hasTargets, normalizeAnimeTarget, normalizeDraggableContainer, normalizeLayoutTarget, sameTargets, type DraggableTypes } from '../utils/targets'
 import { trackTargetList } from '../utils/target-list'
 import type { Draggable, DraggableAxisParam, DraggableParams } from 'animejs'
@@ -43,14 +43,14 @@ export type DraggableOptions = MakeRefable<Omit<DraggableParams, 'trigger' | 'co
  * Makes `target` draggable with an Anime.js `createDraggable()` when the
  * component mounts and reverts it when the scope is disposed.
  *
- * When a ref in `options` or `container` changes, the draggable updates in
+ * When `options`, a ref in it, or `container` changes, the draggable updates in
  * place and keeps its position. When `target` or `trigger` points to a new
  * element, it is rebuilt.
  * Methods called before mount run once the draggable exists.
  */
 export function useDraggable(
   target: DraggableTypes['target'],
-  options?: DraggableOptions,
+  options?: MaybeRefOrGetter<DraggableOptions>,
 ): BufferedProxyReturns<Draggable> {
   warnOutsideComponent('useDraggable')
   const mounted = useMounted()
@@ -68,13 +68,18 @@ export function useDraggable(
     return typeof current === 'function' ? current(self) : current ?? document.body
   }
 
+  const axisSnap = (name: 'x' | 'y') => {
+    const axis = toValue(options)?.[name]
+    return typeof axis === 'object' ? axis.snap : undefined
+  }
+
   trackTargetList(target)
   watch(
     [
       mounted,
       () => normalizeAnimeTarget(target),
-      () => normalizeLayoutTarget(options?.trigger),
-      () => normalizeDraggableContainer(options?.container),
+      () => normalizeLayoutTarget(toValue(options)?.trigger),
+      () => normalizeDraggableContainer(toValue(options)?.container),
     ],
     ([isMounted, targets, trigger, container], previous) => {
       if (!isMounted) return
@@ -88,29 +93,31 @@ export function useDraggable(
       dragController.value = null
       if (!hasTargets(targets)) return
 
-      const resolveAxis = <T extends DraggableOptions['x'] | DraggableOptions['y']>(axis: T) => {
+      const defaults = resolveDefaults()
+      const current = toValue(options) ?? {}
+      const resolveAxis = (name: 'x' | 'y') => {
+        const axis = current[name] ?? defaults?.[name]
         if (!axis || typeof axis !== 'object' || axis.snap === undefined) return axis
-        const snap = axis.snap
-        return { ...axis, snap: (d: Draggable) => normalizeReffable(snap, d) }
+        const { snap } = axis
+        return { ...axis, snap: (d: Draggable) => normalizeReffable(axisSnap(name) ?? snap, d) }
       }
 
-      const defaults = resolveDefaults()
       const dragEngine = createDraggable(targets, {
         ...defaults,
-        ...omitUndefined(options ?? {}),
+        ...omitUndefined(current),
         trigger: trigger || undefined,
         container: container ? readContainer : undefined,
         ...(() => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const acc: any = {}
           REFFABLE_PROPS.forEach((key) => {
-            if (!options || !(key in options)) return
-            acc[key] = (d: Draggable) => normalizeReffable(options[key], d)
+            if (current[key] === undefined) return
+            acc[key] = (d: Draggable) => normalizeReffable(toValue(options)?.[key], d)
           })
           return acc
         })(),
-        x: resolveAxis(options?.x ?? defaults?.x),
-        y: resolveAxis(options?.y ?? defaults?.y),
+        x: resolveAxis('x'),
+        y: resolveAxis('y'),
       })
 
       if (!enabled) dragEngine.disable()
@@ -120,25 +127,20 @@ export function useDraggable(
       flush: 'post',
     })
 
-  watchPostEffect(() => {
-    const draggable = dragController.value
-    if (!options || !draggable) return
-
-    // Access all refable values to register them as dependencies
-    REFFABLE_PROPS.forEach((key) => {
-      if (key in options) normalizeReffable(options[key], draggable)
-    })
-
-    if (typeof options.x === 'object' && options.x !== null) {
-      normalizeReffable(options.x.snap, draggable)
-    }
-
-    if (typeof options.y === 'object' && options.y !== null) {
-      normalizeReffable(options.y.snap, draggable)
-    }
-
-    nextTick(() => dragController.value?.refresh())
+  const liveValue = (read: () => DraggableOptions[RefableProps]) => computed((previous: unknown) => {
+    const next: unknown = dragController.value ? normalizeReffable(read(), dragController.value) : undefined
+    return sameTargets(next, previous) ? previous : next
   })
+
+  watch(
+    [
+      ...REFFABLE_PROPS.map(key => liveValue(() => toValue(options)?.[key])),
+      liveValue(() => axisSnap('x')),
+      liveValue(() => axisSnap('y')),
+    ],
+    () => nextTick(() => dragController.value?.refresh()),
+    { flush: 'post' },
+  )
 
   tryOnScopeDispose(() => {
     dragController.value?.revert()
