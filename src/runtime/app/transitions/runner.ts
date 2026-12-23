@@ -2,7 +2,7 @@ import type { FunctionValue } from 'animejs'
 import { animate, type JSAnimation } from 'animejs/animation'
 import { waapi, type WAAPIAnimation } from 'animejs/waapi'
 import type { BaseTransitionProps } from 'vue'
-import { SHARED_ANIME_JS_CALLBACKS } from '../utils/instance/shared-callbacks'
+import { mergeCallbacks, SHARED_ANIME_JS_CALLBACKS } from '../utils/instance/shared-callbacks'
 import { TRANSITION_ATTRIBUTE } from '../utils/markers'
 import type { WithReducedMotion } from '../utils/reduced-motion'
 import { toEngine, type TransitionEngine, type TransitionParams } from './engine'
@@ -74,10 +74,10 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
       const params = options.withReducedMotion(resolved.params)
       const animation = waapi.animate(el, {
         ...params,
-        onComplete(self) {
-          params.onComplete?.(self)
-          end()
-        },
+        onComplete: mergeCallbacks(
+          () => params.onComplete,
+          end,
+        ),
       })
       if (!animation.animations.length) end()
       return animation
@@ -85,14 +85,16 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
     const params = options.withReducedMotion(resolved.params)
     return animate(el, {
       ...params,
-      onComplete(self) {
-        params.onComplete?.(self)
-        end()
-      },
-      onPause(self) {
-        params.onPause?.(self)
-        if (self.cancelled) end()
-      },
+      onComplete: mergeCallbacks(
+        () => params.onComplete,
+        end,
+      ),
+      onPause: mergeCallbacks(
+        () => params.onPause,
+        (self) => {
+          if (self.cancelled) end()
+        },
+      ),
     })
   }
 

@@ -9,40 +9,42 @@ const props = defineProps<{
 </script>
 
 <template>
-  <section class="relative z-1 border-t border-default py-[clamp(96px,10vw,128px)]">
+  <section class="relative z-1 border-t border-default">
     <div class="mx-auto w-full max-w-(--ui-container) px-4 sm:px-6 lg:px-8">
-      <header
-        v-if="props.label || props.title || props.why"
-        class="mb-14 max-w-176"
-      >
-        <p
-          v-if="props.label"
-          class="text-[0.95rem] font-medium text-primary"
+      <div class="border-x border-default">
+        <header
+          v-if="props.label || props.title || props.why"
+          class="px-6 pt-16 pb-12 lg:px-8 lg:pt-24 lg:pb-14"
         >
-          {{ props.label }}
-        </p>
-        <h2
-          v-if="props.title"
-          class="mt-3 text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.15] font-[650] tracking-[-0.02em] text-highlighted"
+          <p
+            v-if="props.label"
+            class="text-sm font-medium text-primary"
+          >
+            {{ props.label }}
+          </p>
+          <h2
+            v-if="props.title"
+            class="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.2] font-[650] tracking-[-0.02em] text-highlighted"
+          >
+            {{ props.title }}
+          </h2>
+          <p
+            v-if="props.why"
+            class="mt-4 max-w-[62ch] text-base/[1.7] text-muted"
+          >
+            {{ props.why }}
+          </p>
+        </header>
+        <slot />
+        <NuxtLink
+          v-if="props.to && props.linkLabel"
+          :to="props.to"
+          class="flex items-center gap-2 border-t border-default px-6 py-6 text-sm font-semibold text-highlighted transition-colors hover:text-primary lg:px-8"
         >
-          {{ props.title }}
-        </h2>
-        <p
-          v-if="props.why"
-          class="mt-5 max-w-[62ch] text-lg/[1.7] text-muted"
-        >
-          {{ props.why }}
-        </p>
-      </header>
-      <slot />
-      <NuxtLink
-        v-if="props.to && props.linkLabel"
-        :to="props.to"
-        class="mt-12 inline-flex items-center gap-2 font-semibold text-highlighted transition-colors hover:text-primary"
-      >
-        <span>{{ props.linkLabel }}</span>
-        <UIcon name="i-ph-arrow-right" />
-      </NuxtLink>
+          <span>{{ props.linkLabel }}</span>
+          <UIcon name="i-ph-arrow-right" />
+        </NuxtLink>
+      </div>
     </div>
   </section>
 </template>

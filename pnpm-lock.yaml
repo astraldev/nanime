@@ -199,8 +199,8 @@ catalogs:
       version: 3.5.48
   runtime:
     animejs:
-      specifier: ^4.5.0
-      version: 4.5.0
+      specifier: ^4.5.0 || ^5.0.0
+      version: 5.1.0
     defu:
       specifier: ^6.1.7
       version: 6.1.7
@@ -248,7 +248,7 @@ importers:
         version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.2)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       animejs:
         specifier: catalog:runtime
-        version: 4.5.0(@types/three@0.187.0)(three@0.187.0)
+        version: 5.1.0(@types/three@0.187.0)(three@0.187.0)
       defu:
         specifier: catalog:runtime
         version: 6.1.7
@@ -3948,8 +3948,8 @@ packages:
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
-  animejs@4.5.0:
-    resolution: {integrity: sha512-NQimYX+lz8WaXonGS9zVVoviCIAjONeJayxacUditaivYLqyXgGjFKjuyl0aUUhFKm5MriX9ty1TGovNzoJQWA==}
+  animejs@5.1.0:
+    resolution: {integrity: sha512-T/4rpAwK5rkdZ5qtmMThPm5nW1pkFvPRWN2iU3Inqp4LfJSwGdLCx+keG13hAxbiar9I6EdcIBe7lP5DdzrOsg==}
     peerDependencies:
       '@types/three': '>=0.150.0'
       three: '>=0.150.0'
@@ -12227,7 +12227,7 @@ snapshots:
 
   alien-signals@3.2.1: {}
 
-  animejs@4.5.0(@types/three@0.187.0)(three@0.187.0):
+  animejs@5.1.0(@types/three@0.187.0)(three@0.187.0):
     optionalDependencies:
       '@types/three': 0.187.0
       three: 0.187.0

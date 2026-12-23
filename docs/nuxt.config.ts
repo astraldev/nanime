@@ -1,3 +1,16 @@
+const staticDocRule = {
+  prerender: true,
+  headers: {
+    'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
+  },
+}
+
+const immutableAssetRule = {
+  headers: {
+    'Cache-Control': 'public, max-age=31536000, immutable',
+  },
+}
+
 export default defineNuxtConfig({
   extends: ['docus'],
   modules: ['nanime'],
@@ -19,13 +32,6 @@ export default defineNuxtConfig({
           tagPosition: 'head',
           innerHTML: '(function(){var c=[\'red\',\'corail\',\'orange\',\'yellow\',\'citrus\',\'lime\',\'green\',\'turquoise\',\'cyan\',\'sky\',\'sega\',\'king\',\'indigo\',\'lavender\',\'purple\',\'magenta\',\'pink\'];document.documentElement.style.setProperty(\'--color-primary\',\'var(--hex-\'+c[Math.floor(Math.random()*c.length)]+\'-1)\')})()',
         },
-        {
-          tagPosition: 'head',
-          innerHTML: '(function(){var d=document.documentElement;if(!document.fonts)return;d.classList.add(\'fonts-wait\');var done=function(){d.classList.remove(\'fonts-wait\')};setTimeout(done,1500);document.addEventListener(\'DOMContentLoaded\',function(){Promise.all([400,500,600,700].map(function(w){return document.fonts.load(w+\' 1em Geom\')})).then(done,done)})})()',
-        },
-      ],
-      style: [
-        { innerHTML: '.fonts-wait body{visibility:hidden}' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
@@ -39,6 +45,7 @@ export default defineNuxtConfig({
   site: {
     name: 'nanime',
     url: 'https://nanimejs.netlify.app',
+    description: 'Anime.js v5 composables and components for Nuxt and Vue 3: SSR-safe animations, WAAPI, timelines, layout, scroll, drag and text',
   },
   mdc: {
     highlight: {
@@ -46,6 +53,22 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/_nuxt/**': immutableAssetRule,
+    '/_og/**': immutableAssetRule,
+    '/media/**': immutableAssetRule,
+    '/': staticDocRule,
+    '/getting-started/**': staticDocRule,
+    '/composables/**': staticDocRule,
+    '/components/**': staticDocRule,
+    '/guides/**': staticDocRule,
+    '/comparisons/**': staticDocRule,
+    '/changes/**': staticDocRule,
+    '/showcase/**': staticDocRule,
+    '/raw/**': staticDocRule,
+    '/llms.txt': staticDocRule,
+    '/llms-full.txt': staticDocRule,
+    '/sitemap.xml': staticDocRule,
+    '/robots.txt': staticDocRule,
     '/composables': { redirect: { to: '/composables/introduction', statusCode: 301 } },
     '/getting-started': { redirect: { to: '/getting-started/introduction', statusCode: 301 } },
     '/guides': { redirect: { to: '/guides/configuration', statusCode: 301 } },
@@ -77,7 +100,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/404.html'],
+      routes: ['/', '/404.html', '/sitemap.xml', '/robots.txt'],
       crawlLinks: true,
       failOnError: false,
     },
@@ -96,6 +119,28 @@ export default defineNuxtConfig({
     'build:manifest': (manifest) => {
       for (const chunk of Object.values(manifest)) chunk.prefetch = false
     },
+  },
+  fonts: {
+    defaults: {
+      subsets: ['latin'],
+      weights: [400, 500, 600, 700],
+      styles: ['normal'],
+    },
+    families: [
+      {
+        name: 'Geom',
+        weights: ['400 700'],
+        styles: ['normal', 'italic'],
+        subsets: ['latin'],
+        preload: true,
+      },
+      {
+        name: 'Fira Code',
+        weights: ['400 700'],
+        styles: ['normal'],
+        subsets: ['latin'],
+      },
+    ],
   },
   icon: {
     customCollections: [{ prefix: 'nanime', dir: './app/assets/icons' }],
@@ -118,6 +163,11 @@ export default defineNuxtConfig({
   },
   llms: {
     domain: 'https://nanimejs.netlify.app',
+    title: 'nanime',
+    description: 'Anime.js v5 and v4 composables and components for Nuxt and standalone Vue 3 (nanime/vue). SSR-safe, auto-imported in Nuxt, zero @vueuse/core dependency, with WAAPI, timelines, timers, layout (FLIP), scroll, drag, split/scramble text, SVG proxies, transitions, presets, rebuild keepTime/keepValue, and reduced motion.',
+  },
+  robots: {
+    disallow: ['/playground', '/playground/'],
   },
   sitemap: {
     autoLastmod: true,

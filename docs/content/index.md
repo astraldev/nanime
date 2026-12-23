@@ -1,135 +1,40 @@
 ---
 title: nanime
-description: 'Anime.js v4 for Nuxt: SSR-safe, auto-imported composables and transitions for animation, scroll, drag and text'
+description: 'Anime.js v5 composables and components for Nuxt and Vue 3: SSR-safe animations, WAAPI, timelines, layout, scroll, drag and text'
 seo:
   title: Anime.js Composables for Nuxt and Vue 3
+  description: 'Anime.js v5 and v4 composables and components for Nuxt and standalone Vue 3 apps. SSR-safe, auto-imported in Nuxt, zero VueUse dependency, with WAAPI, timelines, layout, scroll, drag and transitions.'
 ---
 
-::home-particles
+::home-grid-glow
 ::
 
 ::home-hero
 ---
-eyebrow: AnimeJS v4 for Nuxt and Vue
+eyebrow: AnimeJS v5 for Nuxt and Vue 3
 install: pnpx nuxt module add nanime
-pitch: Use AnimeJS functions and utilities directly in component setup without using onMounted and other lifecycle hooks.
-title: Anime.js composables for Nuxt
+pitch: Use AnimeJS composables and components directly in setup() across Nuxt and standalone Vue 3 apps, without onMounted boilerplate.
+title: Anime.js composables for Nuxt and Vue
+agent-prompt: |
+  Set up nanime in this Nuxt project.
+  1. Install the module: pnpx nuxt module add nanime
+  2. Install its agent skill: npx skills add astraldev/nanime --skill nanime
+  3. Read the docs index: https://nanimejs.netlify.app/llms.txt
 ---
   :::u-button{size="lg" to="/getting-started/installation"}
   Get started
-  :::
-
-  :::u-button
-  ---
-  size: lg
-  to: /composables/introduction
-  color: neutral
-  variant: outline
-  ---
-  Browse the API
-  :::
-::
-
-::home-section{label="Animate with ease" title="Simple, declarative animation definitions" why="Call a composable, with the template ref as your target, and bind your animation params"}
-  :::home-animate-demo
-  ```vue
-  <script setup lang="ts">
-  const box = useTemplateRef('box')
-  
-  useAnimate(box, { x: 160, alternate: true, loop: true })
-  </script>
-  
-  <template>
-    <div ref="box" class="size-8 bg-(--current-color)" />
-  </template>
-  ```
-  :::
-::
-
-::home-section{label="Drop in transitions" title="Drop in Transition and TransitionGroup components" why="Easily add flare and style to your transitions"}
-  :::home-transition-demo
-  ```vue
-  const hop = { enter: { ... }, leave: { ... } }
-  
-  <AnimeTransition :animation="hop">
-    <div v-if="open" />
-  </AnimeTransition>
-  ```
-  :::
-::
-
-::home-section
----
-label: What's in the box?
-title: Ten composables, three components
-why: A composable for each AnimeJS API, an experimental native timeline, and components that animate v-if, v-for and layout changes
-link-label: All composables
-to: /composables/introduction
----
-  :::home-cards
-    ::::home-card{name="useAnimate" to="/composables/use-animate"}
-    Animate elements using refs, CSS targets with dynamic properties and keyframes
-    ::::
-
-    ::::home-card{name="useWaapiAnimate" to="/composables/use-waapi-animate"}
-    Animate with the Web Animations API for simple animations off the main thread
-    ::::
-
-    ::::home-card{name="useAnimatable" to="/composables/use-animatable"}
-    Smoothly follow a changing value, like a cursor or a meter
-    ::::
-
-    ::::home-card{name="useAnimeTimeline" to="/composables/use-anime-timeline"}
-    Sequence several animations on one timeline
-    ::::
-
-    ::::home-card{name="useWaapiTimeline" to="/composables/use-waapi-timeline"}
-    Sequence CSS tweens on the browser's own animation clock (experimental)
-    ::::
-
-    ::::home-card{name="useSplitText" to="/composables/use-split-text"}
-    Split text into characters, words or lines, then animate each piece
-    ::::
-
-    ::::home-card{name="useScrambleText" to="/composables/use-scramble-text"}
-    Scramble text into a new string
-    ::::
-
-    ::::home-card{name="useDraggable" to="/composables/use-draggable"}
-    Make elements draggable, with snapping, release physics and bounds
-    ::::
-
-    ::::home-card{name="useAnimeScroll" to="/composables/use-anime-scroll"}
-    Drive an animation from scroll progress
-    ::::
-
-    ::::home-card{name="useAnimeLayout" to="/composables/use-anime-layout"}
-    Animate elements to their next layout when a property or dependency changes
-    ::::
-
-    ::::home-card{name="<AnimeTransition />" to="/components/transition"}
-    Animate elements entering and leaving with `v-if` and `v-show`
-    ::::
-
-    ::::home-card{name="<AnimeTransitionGroup />" to="/components/transition-group"}
-    Animate list items entering, leaving and moving in a `v-for`
-    ::::
-
-    ::::home-card{name="<AnimeLayoutGroup />" to="/components/layout-group"}
-    A component form of `useAnimeLayout` that animates its children's layout changes
-    ::::
   :::
 ::
 
 ::home-section
 ---
 label: AI agents
-title: Built for AI agents
-why: Install the agent skill or connect the MCP server to improve code writing and performance
+title: Set up your coding agent
+why: The skill teaches it the nanime API, and the MCP server lets it search these docs
 link-label: Use with AI agents
 to: /getting-started/installation#use-with-ai-agents
 ---
-  :::home-cards
+  :::home-cards{pair}
     ::::home-card{name="Agent skill" to="/getting-started/installation#use-with-ai-agents"}
     Teaches your coding agent the composables and transition components. Install:
     
@@ -144,6 +49,146 @@ to: /getting-started/installation#use-with-ai-agents
     ```
     claude mcp add --transport http nanime https://nanimejs.netlify.app/mcp
     ```
+    ::::
+  :::
+::
+
+::home-section{label="Animate with ease" title="Simple, declarative animation definitions" why="Pass a template ref and your parameters. When a ref changes, the animation rebuilds, or keeps its playhead with keepTime and keepValue"}
+  :::home-animate-demo
+  ```ts
+  useWaapiAnimate(icons, () => ({
+    rotate: [0, -20, 16, -10, 0, 0, 0, 0, 0],
+    delay: stagger(gap.value),
+    duration: 2000,
+    loop: true,
+  }))
+  ```
+  :::
+::
+
+::home-section{label="Transitions" title="Animate elements as they enter, leave and move" why="Name a built-in style, or pass your own AnimeJS parameters"}
+  :::home-transition-demo
+  ```vue
+  <template>
+    <AnimeTransitionGroup tag="ul">
+      <li v-for="feature in features" :key="feature.title">
+        {{ feature.title }}
+      </li>
+    </AnimeTransitionGroup>
+  </template>
+  ```
+  :::
+::
+
+::home-section
+---
+label: Composables
+title: A composable for each AnimeJS API
+why: Each one starts when the component mounts, cleans up on unmount and forwards AnimeJS playback controls
+link-label: All composables and lifecycle rules
+to: /composables/introduction
+---
+  :::home-cards
+    ::::home-card{name="useAnimate" to="/composables/use-animate"}
+    Animate elements using refs, CSS targets, SVG attributes and keyframes
+    ::::
+
+    ::::home-card{name="useWaapiAnimate" to="/composables/use-waapi-animate"}
+    Run transform and opacity animations off the main thread with the Web Animations API
+    ::::
+
+    ::::home-card{name="useAnimatable" to="/composables/use-animatable"}
+    Smoothly follow a changing value, like a cursor or a meter
+    ::::
+
+    ::::home-card{name="useAnimeTimeline" to="/composables/use-anime-timeline"}
+    Sequence several animations on one shared timeline
+    ::::
+
+    ::::home-card{name="useWaapiTimeline" to="/composables/use-waapi-timeline"}
+    Experimental sequenced CSS tweens on the browser's native WAAPI clock
+    ::::
+
+    ::::home-card{name="useAnimeTimer" to="/composables/use-anime-timer"}
+    Run callbacks on a loop or delay with playback controls
+    ::::
+
+    ::::home-card{name="useSplitText" to="/composables/use-split-text"}
+    Split text into characters, words or lines, then animate each piece
+    ::::
+
+    ::::home-card{name="useScrambleText" to="/composables/use-scramble-text"}
+    Scramble and reveal reactive strings when their value changes
+    ::::
+
+    ::::home-card{name="useDraggable" to="/composables/use-draggable"}
+    Make elements draggable, with snapping, release physics and bounds
+    ::::
+
+    ::::home-card{name="useAnimeScroll" to="/composables/use-anime-scroll"}
+    Drive an animation from scroll progress
+    ::::
+
+    ::::home-card{name="useAnimeLayout" to="/composables/use-anime-layout"}
+    Animate reorders, resizes and grid changes with FLIP layout transitions
+    ::::
+
+    ::::home-card{name="Utilities & SVG proxies" to="/composables/utilities"}
+    Easings, stagger, snap, SVG morphTo, createDrawable and createMotionPath
+    ::::
+  :::
+::
+
+::home-section
+---
+label: Components
+title: Components for v-if, v-for and dragging
+why: Wrap your markup to animate elements that enter, leave, move or resize, or to make them draggable
+link-label: All components
+to: /components/transition
+---
+  :::home-cards{pair}
+    ::::home-card{name="<AnimeTransition />" to="/components/transition"}
+    Animate elements entering and leaving with `v-if` and `v-show`
+    ::::
+
+    ::::home-card{name="<AnimeTransitionGroup />" to="/components/transition-group"}
+    Animate list items entering, leaving and moving in a `v-for`
+    ::::
+
+    ::::home-card{name="<AnimeLayoutGroup />" to="/components/layout-group"}
+    A component form of `useAnimeLayout` that animates its children's layout changes
+    ::::
+
+    ::::home-card{name="<AnimeDraggable />" to="/components/draggable"}
+    Make each item in a `v-for` draggable, with an optional handle and container
+    ::::
+  :::
+::
+
+::home-section
+---
+label: Guides
+title: Vue 3 support, presets and package comparisons
+why: Use nanime outside Nuxt, configure app-wide motion or compare it with other AnimeJS packages
+link-label: Configuration guide
+to: /guides/configuration
+---
+  :::home-cards{pair}
+    ::::home-card{name="Vue without Nuxt" to="/guides/vue"}
+    Import composables, components and `configureNanime()` from `nanime/vue` in any Vue 3 app
+    ::::
+
+    ::::home-card{name="Defaults & presets" to="/guides/presets"}
+    Set motion presets, app-wide defaults and scoped overrides with `provideAnimeDefaults()`
+    ::::
+
+    ::::home-card{name="nanime vs vue-animejs" to="/comparisons/vs-vue-packages"}
+    Compare `nanime` with `@juleshry/vue-animejs` and `v-anime` across features and setup
+    ::::
+
+    ::::home-card{name="nanime vs nuxt-anime" to="/comparisons/vs-nuxt-modules"}
+    Compare `nanime` with `@hypernym/nuxt-anime` and plain AnimeJS in Nuxt
     ::::
   :::
 ::

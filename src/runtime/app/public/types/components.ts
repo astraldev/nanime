@@ -1,5 +1,7 @@
 import type { ComponentPublicInstance } from 'vue'
-import type { AnimationParams, Callback, ScrollObserver, WAAPIAnimation, WAAPIAnimationParams, WAAPIEasingParam, WAAPIKeyframeValue, WAAPITweenOptions } from 'animejs'
+import type { DraggableOptions } from '../../composables/useDraggable'
+import type { BufferedProxyReturns } from '../../utils/proxy'
+import type { AnimationParams, Callback, Draggable, ScrollObserver, WAAPIAnimation, WAAPIAnimationParams, WAAPIEasingParam, WAAPIKeyframeValue, WAAPITweenOptions } from 'animejs'
 import type { AutoLayoutParams } from 'animejs/layout'
 import type { AnimeMoveParams, AnimeTransitionStyleName, ConfigTransitionStyleName } from './transitions'
 
@@ -222,6 +224,69 @@ export interface AnimeLayoutGroupProps {
    * @default false
    */
   completeOnTabHidden?: boolean
+}
+
+/** Props of `<AnimeDraggable>`. */
+export interface AnimeDraggableProps {
+  /**
+   * Element rendered around the content, and the one that moves.
+   * @default 'div'
+   */
+  tag?: string
+  /**
+   * Identifies this item. `<AnimeDraggableContainer>` gives it back as
+   * `activeValue` while the item is dragged. Not needed without a container.
+   */
+  value?: unknown
+  /**
+   * Stop the item from being dragged. It keeps its position.
+   * @default false
+   */
+  disabled?: boolean
+  /**
+   * Ignore the `<AnimeDraggableContainer>` around the item: its bounds do not
+   * apply, and `activeValue` does not report the item.
+   * @default false
+   */
+  detach?: boolean
+  /**
+   * The options of `useDraggable()`. `container` defaults to the closest
+   * `<AnimeDraggableContainer>`, and `trigger` to the `<AnimeDraggableHandle>`
+   * inside.
+   */
+  options?: DraggableOptions
+}
+
+/** What the default slot of `<AnimeDraggable>` receives. */
+export interface AnimeDraggableSlotProps {
+  /** Whether the item is being dragged. */
+  dragging: boolean
+  /** What `useDraggable()` returns for this item. */
+  draggable: BufferedProxyReturns<Draggable>
+}
+
+/** Props of `<AnimeDraggableHandle>`. */
+export interface AnimeDraggableHandleProps {
+  /**
+   * Element rendered as the handle.
+   * @default 'div'
+   */
+  tag?: string
+}
+
+/** Props of `<AnimeDraggableContainer>`. */
+export interface AnimeDraggableContainerProps {
+  /**
+   * Element rendered around the items, and the bounds they stay in.
+   * @default 'div'
+   */
+  tag?: string
+}
+
+/** What the default slot of `<AnimeDraggableContainer>` receives. */
+export interface AnimeDraggableContainerSlotProps {
+  /** The `value` of the item being dragged, `undefined` when none is. */
+  activeValue: unknown
 }
 
 /** Default props for nanime components, from `app.config.ts` or `provideAnimeDefaults()`. */

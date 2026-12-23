@@ -2,9 +2,9 @@
 import ExampleWrapper from '~/components/shared/ExampleWrapper.vue'
 
 const questions = [
-  { title: 'What is nanime?', answer: 'nanime wraps AnimeJS v4 in Vue composables and components for Nuxt. It resolves template refs to elements, rebuilds animations when their inputs change, and reverts them when the component unmounts.' },
+  { title: 'What is nanime?', answer: 'nanime wraps AnimeJS v5 in Vue composables and components for Nuxt. It resolves template refs to elements, rebuilds animations when their inputs change, and reverts them when the component unmounts.' },
   { title: 'Does it work with SSR?', answer: 'Yes. The composables wait for the component to mount before they touch the DOM, so nothing animates on the server. The server-rendered markup stays as it is until the page hydrates.' },
-  { title: 'Which AnimeJS version does it use?', answer: 'AnimeJS v4. Each feature is imported from its own submodule, such as animejs/animation or animejs/layout, and Vite pre-bundles those submodules for development.' },
+  { title: 'Which AnimeJS version does it use?', answer: 'AnimeJS v5. Each feature is imported from its own submodule, such as animejs/animation or animejs/layout, and Vite pre-bundles those submodules for development.' },
 ]
 
 const open = ref<number | null>(0)

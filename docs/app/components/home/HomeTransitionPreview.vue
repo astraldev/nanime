@@ -1,61 +1,64 @@
 <script setup lang="ts">
-import ExampleWrapper from '~/components/shared/ExampleWrapper.vue'
+import playful from 'nanime/presets/playful'
 
-const open = ref(true)
+provideAnimeDefaults({ preset: playful })
 
-const hop = {
-  enter: {
-    y: [
-      { from: 30, to: -36, duration: 260, ease: 'outQuad' },
-      { to: 0, duration: 300, ease: 'inQuad' },
-    ],
-    scaleX: [
-      { from: 1.2, to: 0.9, duration: 260, ease: 'outQuad' },
-      { to: 1, duration: 300 },
-      { to: 1.2, duration: 80, ease: 'outQuad' },
-      { to: 1, duration: 260, ease: 'outElastic(1, .5)' },
-    ],
-    scaleY: [
-      { from: 0.7, to: 1.15, duration: 260, ease: 'outQuad' },
-      { to: 1, duration: 300 },
-      { to: 0.75, duration: 80, ease: 'outQuad' },
-      { to: 1, duration: 260, ease: 'outElastic(1, .5)' },
-    ],
-    opacity: { from: 0, duration: 140 },
-  },
-  leave: {
-    y: [
-      { to: 0, duration: 140 },
-      { to: -56, duration: 280, ease: 'outQuad' },
-    ],
-    scaleX: [
-      { to: 1.2, duration: 140, ease: 'outQuad' },
-      { to: 0.85, duration: 120, ease: 'outQuad' },
-      { to: 0.9, duration: 160 },
-    ],
-    scaleY: [
-      { to: 0.7, duration: 140, ease: 'outQuad' },
-      { to: 1.2, duration: 120, ease: 'outQuad' },
-      { to: 1.1, duration: 160 },
-    ],
-    opacity: { to: 0, delay: 160, duration: 260 },
-  },
+const allFeatures = [
+  { icon: 'i-ph-text-aa-fill', title: 'Text', text: 'Split it or scramble it' },
+  { icon: 'i-ph-hand-grabbing-fill', title: 'Drag', text: 'Snap, bounds and release' },
+  { icon: 'i-ph-mouse-scroll-fill', title: 'Scroll', text: 'Animate with the page' },
+  { icon: 'i-ph-squares-four-fill', title: 'Layout', text: 'Move to a new position' },
+]
+
+const features = ref(allFeatures.slice(1))
+
+function add() {
+  const next = allFeatures.find(({ title }) => !features.value.some(feature => feature.title === title))
+  if (next) features.value.unshift(next)
+}
+
+function remove(title: string) {
+  features.value = features.value.filter(feature => feature.title !== title)
 }
 </script>
 
 <template>
-  <ExampleWrapper
-    :actions="[{ label: open ? 'Leave' : 'Enter', run: () => (open = !open) }]"
-    :resizable="false"
-    class="h-full justify-between"
-  >
-    <div class="grid flex-1 place-items-end justify-center pb-2">
-      <AnimeTransition :animation="hop">
-        <div
-          v-if="open"
-          class="size-12 origin-bottom rounded-lg bg-primary"
-        />
-      </AnimeTransition>
+  <div class="flex min-h-100 sm:min-h-64 flex-col gap-8 px-6 py-8 lg:px-8 lg:py-10">
+    <div class="text-xs">
+      <button
+        type="button"
+        class="demo-button disabled:cursor-default disabled:opacity-40"
+        :disabled="features.length === allFeatures.length"
+        @click="add"
+      >
+        Add a feature
+      </button>
     </div>
-  </ExampleWrapper>
+    <AnimeTransitionGroup
+      tag="ul"
+      class="relative my-0! grid list-none gap-3 ps-0! sm:grid-cols-2"
+    >
+      <HomeToast
+        v-for="{ icon, title, text } in features"
+        :key="title"
+        :title="title"
+        :text="text"
+      >
+        <template #icon>
+          <UIcon
+            :name="icon"
+            class="size-5"
+          />
+        </template>
+        <button
+          type="button"
+          class="grid size-7 cursor-pointer place-items-center rounded text-muted hover:text-primary"
+          :aria-label="`Remove ${title}`"
+          @click="remove(title)"
+        >
+          <UIcon name="i-ph-x" />
+        </button>
+      </HomeToast>
+    </AnimeTransitionGroup>
+  </div>
 </template>

@@ -48,6 +48,7 @@ export default defineConfig({
         test: {
           name: 'suites',
           include: ['test/suites/**/*.{test,spec}.ts'],
+          setupFiles: ['./test/setup/frame-clock.ts'],
           environment: 'nuxt',
           environmentOptions: {
             nuxt: {

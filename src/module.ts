@@ -189,7 +189,7 @@ export default defineNuxtModule<ModuleOptions>({
     }
 
     if (_options.components) {
-      for (const name of ['AnimeTransition', 'AnimeTransitionGroup', 'AnimeLayoutGroup']) {
+      for (const name of ['AnimeTransition', 'AnimeTransitionGroup', 'AnimeLayoutGroup', 'AnimeDraggable', 'AnimeDraggableHandle', 'AnimeDraggableContainer']) {
         addComponent({ name, filePath: resolver.resolve(`./runtime/app/components/${name}`) })
       }
     }

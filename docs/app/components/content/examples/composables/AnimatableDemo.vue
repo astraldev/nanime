@@ -10,8 +10,8 @@ const animator = useAnimatable(box, {
 })
 
 function follow(event: PointerEvent) {
-  animator.x?.(event.offsetX - 20)
-  animator.y?.(event.offsetY - 20)
+  animator.x(event.offsetX - 20)
+  animator.y(event.offsetY - 20)
 }
 </script>
 
