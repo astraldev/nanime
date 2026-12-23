@@ -1,8 +1,9 @@
 ---
 title: nanime
-description: 'Anime.js v5 for Nuxt: SSR-safe, auto-imported composables and transitions for animation, scroll, drag and text'
+description: 'Anime.js v5 composables and components for Nuxt and Vue 3: SSR-safe animations, WAAPI, timelines, layout, scroll, drag and text'
 seo:
   title: Anime.js Composables for Nuxt and Vue 3
+  description: 'Anime.js v5 and v4 composables and components for Nuxt and standalone Vue 3 apps. SSR-safe, auto-imported in Nuxt, zero VueUse dependency, with WAAPI, timelines, layout, scroll, drag and transitions.'
 ---
 
 ::home-grid-glow
@@ -10,10 +11,10 @@ seo:
 
 ::home-hero
 ---
-eyebrow: AnimeJS v5 for Nuxt and Vue
+eyebrow: AnimeJS v5 for Nuxt and Vue 3
 install: pnpx nuxt module add nanime
-pitch: Use AnimeJS functions and utilities directly in component setup without using onMounted and other lifecycle hooks.
-title: Anime.js composables for Nuxt
+pitch: Use AnimeJS composables and components directly in setup() across Nuxt and standalone Vue 3 apps, without onMounted boilerplate.
+title: Anime.js composables for Nuxt and Vue
 agent-prompt: |
   Set up nanime in this Nuxt project.
   1. Install the module: pnpx nuxt module add nanime
@@ -52,7 +53,7 @@ to: /getting-started/installation#use-with-ai-agents
   :::
 ::
 
-::home-section{label="Animate with ease" title="Simple, declarative animation definitions" why="Pass a template ref and your parameters. When a ref in them changes, the animation rebuilds"}
+::home-section{label="Animate with ease" title="Simple, declarative animation definitions" why="Pass a template ref and your parameters. When a ref changes, the animation rebuilds, or keeps its playhead with keepTime and keepValue"}
   :::home-animate-demo
   ```ts
   useWaapiAnimate(icons, () => ({
@@ -83,13 +84,17 @@ to: /getting-started/installation#use-with-ai-agents
 ---
 label: Composables
 title: A composable for each AnimeJS API
-why: Each one starts when the component mounts and cleans up when it unmounts
-link-label: All composables
+why: Each one starts when the component mounts, cleans up on unmount and forwards AnimeJS playback controls
+link-label: All composables and lifecycle rules
 to: /composables/introduction
 ---
   :::home-cards
     ::::home-card{name="useAnimate" to="/composables/use-animate"}
-    Animate elements using refs, CSS targets with dynamic properties and keyframes
+    Animate elements using refs, CSS targets, SVG attributes and keyframes
+    ::::
+
+    ::::home-card{name="useWaapiAnimate" to="/composables/use-waapi-animate"}
+    Run transform and opacity animations off the main thread with the Web Animations API
     ::::
 
     ::::home-card{name="useAnimatable" to="/composables/use-animatable"}
@@ -97,11 +102,23 @@ to: /composables/introduction
     ::::
 
     ::::home-card{name="useAnimeTimeline" to="/composables/use-anime-timeline"}
-    Sequence several animations on one timeline
+    Sequence several animations on one shared timeline
+    ::::
+
+    ::::home-card{name="useWaapiTimeline" to="/composables/use-waapi-timeline"}
+    Experimental sequenced CSS tweens on the browser's native WAAPI clock
+    ::::
+
+    ::::home-card{name="useAnimeTimer" to="/composables/use-anime-timer"}
+    Run callbacks on a loop or delay with playback controls
     ::::
 
     ::::home-card{name="useSplitText" to="/composables/use-split-text"}
     Split text into characters, words or lines, then animate each piece
+    ::::
+
+    ::::home-card{name="useScrambleText" to="/composables/use-scramble-text"}
+    Scramble and reveal reactive strings when their value changes
     ::::
 
     ::::home-card{name="useDraggable" to="/composables/use-draggable"}
@@ -112,6 +129,13 @@ to: /composables/introduction
     Drive an animation from scroll progress
     ::::
 
+    ::::home-card{name="useAnimeLayout" to="/composables/use-anime-layout"}
+    Animate reorders, resizes and grid changes with FLIP layout transitions
+    ::::
+
+    ::::home-card{name="Utilities & SVG proxies" to="/composables/utilities"}
+    Easings, stagger, snap, SVG morphTo, createDrawable and createMotionPath
+    ::::
   :::
 ::
 
@@ -138,6 +162,33 @@ to: /components/transition
 
     ::::home-card{name="<AnimeDraggable />" to="/components/draggable"}
     Make each item in a `v-for` draggable, with an optional handle and container
+    ::::
+  :::
+::
+
+::home-section
+---
+label: Guides
+title: Vue 3 support, presets and package comparisons
+why: Use nanime outside Nuxt, configure app-wide motion or compare it with other AnimeJS packages
+link-label: Configuration guide
+to: /guides/configuration
+---
+  :::home-cards{pair}
+    ::::home-card{name="Vue without Nuxt" to="/guides/vue"}
+    Import composables, components and `configureNanime()` from `nanime/vue` in any Vue 3 app
+    ::::
+
+    ::::home-card{name="Defaults & presets" to="/guides/presets"}
+    Set motion presets, app-wide defaults and scoped overrides with `provideAnimeDefaults()`
+    ::::
+
+    ::::home-card{name="nanime vs vue-animejs" to="/comparisons/vs-vue-packages"}
+    Compare `nanime` with `@juleshry/vue-animejs` and `v-anime` across features and setup
+    ::::
+
+    ::::home-card{name="nanime vs nuxt-anime" to="/comparisons/vs-nuxt-modules"}
+    Compare `nanime` with `@hypernym/nuxt-anime` and plain AnimeJS in Nuxt
     ::::
   :::
 ::

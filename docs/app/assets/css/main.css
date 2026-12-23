@@ -32,6 +32,19 @@
   --color-neutral: var(--hex-black-1);
 }
 
+@layer base {
+  body {
+    font-size-adjust: from-font;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-size-adjust: ch-width from-font;
+  }
+}
+
 :root:not(.dark) {
   --hex-red-1: oklch(from #ff4b4b min(l, 0.52) c h);
   --hex-corail-1: oklch(from #ff7d36 min(l, 0.52) c h);
