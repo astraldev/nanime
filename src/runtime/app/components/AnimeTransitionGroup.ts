@@ -7,7 +7,7 @@ import { useComponentDefaults } from '../utils/component-defaults'
 import { watchDeps } from '../utils/deps'
 import { markLayoutAnimations } from '../utils/layout-animations'
 import { useReducedMotion } from '../utils/reduced-motion'
-import { MOVE_CLASS } from '../utils/markers'
+import { MOVE_CLASS, TRANSITION_GROUP_ATTRIBUTE } from '../utils/markers'
 import { byDomOrder, createTransitionRunner } from '../transitions/runner'
 import { useTransitionStyles } from '../transitions/resolve'
 import { transitionGroupStyle } from '../transitions/styles/group'
@@ -206,6 +206,7 @@ export default defineComponent(
       return h(
         TransitionGroup,
         {
+          [TRANSITION_GROUP_ATTRIBUTE]: '',
           tag: parseOption(props, 'tag') ?? 'div',
           css: false,
           moveClass: MOVE_CLASS,
