@@ -5,7 +5,7 @@
 }
 
 @layer base.nanime {
-  :where(div, section, article, main, aside, nav, header, footer, form, fieldset, ul, ol):where([data-nanime-layout-group]) {
+  :where(div, section, article, main, aside, nav, header, footer, form, fieldset, ul, ol):where([data-nanime-layout-group], [data-nanime-transition-group]) {
     display: flow-root;
   }
 }
