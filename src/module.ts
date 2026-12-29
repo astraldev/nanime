@@ -11,8 +11,7 @@ export interface ModuleOptions {
    */
   composables: boolean
   /**
-   * Register `<AnimeTransition>`, `<AnimeTransitionGroup>` and
-   * `<AnimeLayoutGroup>`.
+   * Register the nanime components.
    * @default true
    */
   components: boolean
@@ -189,7 +188,7 @@ export default defineNuxtModule<ModuleOptions>({
     }
 
     if (_options.components) {
-      for (const name of ['AnimeTransition', 'AnimeTransitionGroup', 'AnimeLayoutGroup']) {
+      for (const name of ['AnimeTransition', 'AnimeTransitionGroup', 'AnimeLayoutGroup', 'AnimeDraggable', 'AnimeDraggableHandle', 'AnimeDraggableContainer']) {
         addComponent({ name, filePath: resolver.resolve(`./runtime/app/components/${name}`) })
       }
     }
