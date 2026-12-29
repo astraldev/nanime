@@ -41,11 +41,15 @@ export function useAnimeScroll(
   warnOutsideComponent('useAnimeScroll')
   const mounted = useMounted()
   const observer = shallowRef<ScrollObserver | null>(null)
+  const linkedAnimation = shallowRef<unknown>(null)
 
   const { proxy, flushBuffer } = createBufferedProxy<ScrollObserver>(observer, {
     chainableMethods: CHAINABLE_METHODS,
     replayMethods: new Set(['link']),
-    transformArgs: (method, args) => method === 'link' ? args.map(arg => resolveNanimeInstance(arg)) : args,
+    transformArgs: (method, args) => {
+      if (method === 'link' && args.length >= 1) linkedAnimation.value = args[0]
+      return method === 'link' ? args.map(arg => resolveNanimeInstance(arg)) : args
+    },
   })
 
   const readRebuildInputs = () => ({
@@ -95,6 +99,14 @@ export function useAnimeScroll(
       else if (activeObserver.target) activeObserver.refresh()
     },
     { flush: 'post' },
+  )
+
+  watch(
+    () => linkedAnimation.value ? resolveNanimeInstance<ScrollObserver['linked']>(linkedAnimation.value) : null,
+    (linked) => {
+      if (!observer.value || !linked || observer.value.linked === linked) return
+      createObserver(readRebuildInputs())
+    },
   )
 
   tryOnScopeDispose(() => {
