@@ -2,6 +2,19 @@ export default defineAppConfig({
   socials: {
     npm: 'https://www.npmjs.com/package/nanime',
   },
+  seo: {
+    schema: {
+      type: 'SoftwareApplication',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+      price: 0,
+      sameAs: [
+        'https://github.com/astraldev/nanime',
+        'https://www.npmjs.com/package/nanime',
+        'https://nuxt.com/modules/nanime',
+      ],
+    },
+  },
   header: {
     title: 'nanime',
   },

@@ -39,7 +39,7 @@ const highlight = ref(false)
           @click="emit('reset')"
         >
           <UIcon
-            name="i-ph-arrow-counter-clockwise"
+            name="i-hugeicons-refresh"
             class="size-4"
           />
           <span class="hidden sm:inline">Reset</span>

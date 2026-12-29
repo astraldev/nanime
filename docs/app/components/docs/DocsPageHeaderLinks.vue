@@ -18,7 +18,7 @@ const mcpDeeplink = computed(() => `${window?.location?.origin}${joinURL(appBase
 const items = computed(() => [
   [{
     label: t('docs.copy.link'),
-    icon: 'i-lucide-link',
+    icon: 'i-hugeicons-link-01',
     onSelect() {
       copy(markdownLink.value)
     },
@@ -44,12 +44,12 @@ const items = computed(() => [
   [
     {
       label: 'Copy MCP Server URL',
-      icon: 'i-lucide-link',
+      icon: 'i-hugeicons-link-01',
       onSelect() {
         copy(mcpServerUrl.value)
         toast.add({
           title: 'Copied to clipboard',
-          icon: 'i-lucide-check-circle',
+          icon: 'i-hugeicons-checkmark-circle-02',
         })
       },
     },
@@ -72,7 +72,7 @@ async function copyPage() {
   <UFieldGroup size="sm">
     <UButton
       :label="t('docs.copy.page')"
-      :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+      :icon="copied ? 'i-hugeicons-tick-02' : 'i-hugeicons-copy-01'"
       color="neutral"
       variant="soft"
       :ui="{
@@ -91,7 +91,7 @@ async function copyPage() {
       }"
     >
       <UButton
-        icon="i-lucide-chevron-down"
+        icon="i-hugeicons-arrow-down-01"
         color="neutral"
         variant="soft"
         class="border-l border-muted"

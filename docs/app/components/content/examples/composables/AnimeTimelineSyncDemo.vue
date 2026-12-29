@@ -13,20 +13,12 @@ tlA
 const tlB = useAnimeTimeline({
   loop: true,
   alternate: true,
-  defaults: {
-    duration: 2000,
-  },
+  defaults: { duration: 2000 },
 })
 
 tlB
-  .add(
-    ['.triangle', '.square'],
-    { rotate: 360 }, 0,
-  )
-  .add(
-    '.circle',
-    { scale: [1, 1.5, 1] }, 0,
-  )
+  .add(['.triangle', '.square'], { rotate: 360 }, 0)
+  .add('.circle', { scale: [1, 1.5, 1] }, 0)
 
 const tlMain = useAnimeTimeline({ loop: true, alternate: true })
 tlMain.sync(tlA).sync(tlB, '-=2000')

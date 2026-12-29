@@ -16,12 +16,8 @@ const hop = () => ({
 useAnimate(plain, hop())
 useAnimate(getter, hop)
 
-function add() {
-  count.value++
-}
-
 const actions: ExampleAction[] = [
-  { label: 'Add item', run: add },
+  { label: 'Add item', run: () => count.value++ },
 ]
 </script>
 
