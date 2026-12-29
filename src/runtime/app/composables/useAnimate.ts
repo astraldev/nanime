@@ -22,6 +22,9 @@ function hasBlendComposition(params: AnimationParams) {
   return Object.values(params).some(value => typeof value === 'object' && value !== null && 'composition' in value && value.composition === 'blend')
 }
 
+const isPlayedByScroll = (autoplay: AnimationParams['autoplay']) =>
+  typeof autoplay === 'object' && autoplay?.syncSmooth === null && autoplay.syncEase === null
+
 /**
  * Runs an AnimeJS `animate()` on `target` when the component mounts and
  * reverts it when the scope is disposed.
@@ -43,7 +46,8 @@ export function useAnimate(
   const keepsValue = rebuild === 'keepValue'
 
   const { withReducedMotion } = useReducedMotion()
-  const create = (targets: TargetsParam, params: AnimationParams) => animate(targets, withReducedMotion(params))
+  const create = (targets: TargetsParam, params: AnimationParams) =>
+    animate(targets, withReducedMotion(params, isPlayedByScroll(params.autoplay) ? 1 : 0))
   const createKeepingTime = keepsTime ? keepPlayhead(create) : create
 
   const resolveTargets = () => normalizeAnimeTarget(target)
