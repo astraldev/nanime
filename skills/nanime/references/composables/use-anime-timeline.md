@@ -19,18 +19,19 @@ tl.add(chars, { opacity: [0, 1] }, 0)   // chars is still [] here, which is fine
 ## Scroll-driven timeline
 
 ```ts
-const scroll = useAnimeScroll(() => ({ target: section.value ?? undefined, sync: true }))
+const scroll = useAnimeScroll({ target: section, sync: true })
 const tl = useAnimeTimeline({ autoplay: scroll })
 ```
 
-Bind through `autoplay`, which nanime unwraps to the observer. Don't call
-`scroll.link(tl)`: it hands Anime.js the proxy itself.
+Bind through `autoplay`, which nanime unwraps to the observer.
 
 
 ## Steps replay with their first arguments
 
 `add()`, `set()` and `sync()` run again on every rebuild with the arguments
-of the first call, so a `stagger()` inside `tl.add()` never updates. For steps
+of the first call. A target passed as a ref is read again, and the timeline
+rebuilds when it points at another element. The parameters are not, so a
+`stagger()` inside `tl.add()` never updates. For steps
 that depend on state, build each one with `useAnimate` and a getter, which
 makes a new `stagger()` per rebuild, and join them with `sync()`. The timeline
 rebuilds when a synced animation does.

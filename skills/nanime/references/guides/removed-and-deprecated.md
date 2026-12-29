@@ -4,7 +4,8 @@ Check this before writing nanime code from memory, from v3 examples or from
 another library. Everything here still builds. Some of it only logs a warning
 and animates wrongly, so a clean build proves nothing.
 
-Written against Anime.js 4.5. When you suspect a binding, grep
+Written against Anime.js 4.5. In v5 the `steps()`, `linear()`, `irregular()`
+and `cubicBezier()` strings work again, but a project can still be on 4.5. When you suspect a binding, grep
 `node_modules/animejs/dist/modules/` for `deprecated` and `has been removed`.
 
 | Don't write | Write | What happens otherwise |
