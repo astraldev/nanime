@@ -8,6 +8,8 @@ pre-commit:
       glob: "*.{js,ts,vue,mjs}"
       run: pnpm eslint --fix {staged_files}
       stage_fixed: true
-    
+
+pre-push:
+  commands:
     tests:
       run: pnpm run test:types && pnpm run test
