@@ -8,7 +8,7 @@ import { watchDeps } from '../utils/deps'
 import { markLayoutAnimations } from '../utils/layout-animations'
 import { useReducedMotion } from '../utils/reduced-motion'
 import { MOVE_CLASS } from '../utils/markers'
-import { createTransitionRunner } from '../transitions/runner'
+import { byDomOrder, createTransitionRunner } from '../transitions/runner'
 import { useTransitionStyles } from '../transitions/resolve'
 import { transitionGroupStyle } from '../transitions/styles/group'
 import type { TransitionParams } from '../transitions/engine'
@@ -186,7 +186,7 @@ export default defineComponent(
       leaving.forEach(([key]) => mounted.delete(key))
       return leaving
         .map(([, el]) => el)
-        .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
+        .sort(byDomOrder)
     }
 
     let keys: VNode['key'][] = []
