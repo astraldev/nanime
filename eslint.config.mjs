@@ -18,6 +18,9 @@ export default createConfigForNuxt({
 })
   .append([
     {
+      ignores: ['.agents/**'],
+    },
+    {
       rules: {
         'vue/multi-word-component-names': 'off',
       },

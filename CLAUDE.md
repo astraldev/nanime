@@ -1,6 +1,6 @@
 # Nanime — Nuxt + Anime.js Module
 
-Nuxt module (`nanime`) wrapping [Anime.js v4](https://animejs.com/) with Vue 3 reactivity. Auto-imports composables and registers the transition components.
+Nuxt module (`nanime`) wrapping [Anime.js v5](https://animejs.com/) with Vue 3 reactivity. Auto-imports composables and registers the transition components.
 
 ## Quick Reference
 
@@ -8,7 +8,7 @@ Nuxt module (`nanime`) wrapping [Anime.js v4](https://animejs.com/) with Vue 3 r
 |---|---|
 | Module entry | `src/module.ts` |
 | Composables | `src/runtime/app/composables/` |
-| Components | `src/runtime/app/components/` (`AnimeTransition`, `AnimeTransitionGroup`, `AnimeLayoutGroup`) |
+| Components | `src/runtime/app/components/` (`AnimeTransition`, `AnimeTransitionGroup`, `AnimeLayoutGroup`, `AnimeDraggable` with `AnimeDraggableHandle` and `AnimeDraggableContainer`) |
 | Component defaults | `app.config.ts` `nanime.components` (`transition`, `transitionGroup`, `layoutGroup`), scoped via `provideAnimeDefaults()`; resolved in `src/runtime/app/utils/component-defaults.ts` (prop > provider > app config > built-in) |
 | Public API (`#nanime/*` aliases) | `src/runtime/app/public/` (`types.ts`, `utils.ts`, `easings.ts`, `proxies/`) |
 | Internal helpers | `src/runtime/app/utils/` (`targets.ts`, `proxy/`, `instance/`, `vue-helpers.ts`) |
@@ -119,11 +119,10 @@ Adding, bumping or hoisting a dependency: read `.agents/rules/dependencies.md`
 first. The layout is strict (no `shamefully-hoist`), so `docs/` must declare
 every package it imports.
 
-## Pre-commit Hooks (Lefthook)
+## Git Hooks (Lefthook)
 
-Runs sequentially before commit:
-1. `eslint --fix` on staged `.js/.ts/.vue/.mjs` files
-2. `pnpm test:types && pnpm test`
+- Before a commit: `eslint --fix` on staged `.js/.ts/.vue/.mjs` files
+- Before a push: `pnpm test:types && pnpm test`
 
 ## Docs
 
@@ -163,11 +162,9 @@ Skills in `.agents/skills/` — each has a `SKILL.md` defining its workflow:
 
 | Skill | Purpose |
 |---|---|
-| `create-composable` | End-to-end workflow for SSR-safe, memory-safe, version-adaptive composables |
-| `create-docs` | Generate Docus documentation pages. Specs in `references/`: `composable-page-spec.md`, `component-page-spec.md`, `demo-spec.md` (every live demo), `prose-style.md` |
-| `scaffold-composable-sample` | Scaffold composable doc page with standard structure |
-| `create-playground-page` | Create local, uncommitted test pages under `docs/app/pages/playground/` |
-| `create-utility-tests` | Write vitest utility tests (Nuxt test-utils) |
-| `skill-creator` | Meta-skill for authoring new skills |
+| `code-writing` | Rules for writing, changing and reviewing code (`astraldev/code-writing`) |
+| `create-composable` | `nanime`-specific helpers and deliverables for a new composable |
+| `create-docs` | `nanime` docs specs in `references/`: `prose-style.md`, `composable-page-spec.md`, `component-page-spec.md`, `demo-spec.md` |
+| `create-playground-page` | Local, uncommitted test pages under `docs/app/pages/playground/` |
 
 User-facing skills ship in `skills/` with the package. `skills/nanime/` documents the module; `skills/patch-animejs-tracked-layout/` documents a local Anime.js install patch for very large layout scenes.
