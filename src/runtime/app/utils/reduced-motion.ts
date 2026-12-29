@@ -32,7 +32,7 @@ function zeroTimings(value: unknown): unknown {
   return copy
 }
 
-export function zeroNestedTimings<Params extends object>(params: Params): Params {
+function zeroNestedTimings<Params extends object>(params: Params): Params {
   const copy = { ...params }
   for (const [key, child] of Object.entries(copy)) Reflect.set(copy, key, zeroTimings(child))
   return copy
