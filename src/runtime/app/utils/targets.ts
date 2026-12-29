@@ -1,4 +1,4 @@
-import { isReactive, toValue, type MaybeRef, type MaybeRefOrGetter } from 'vue'
+import { isReactive, toValue, type MaybeRefOrGetter } from 'vue'
 import type { MaybeElement, MaybeElementRef, VueInstance } from './vue-helpers'
 import type { TargetsParam, DOMTargetsParam, DOMTargetSelector, DraggableParams } from 'animejs'
 
@@ -7,7 +7,7 @@ function isVueInstance(value: unknown): value is VueInstance {
 }
 
 type WaapiElementTargets = VueInstance | HTMLElement | HTMLElement[] | SVGElement | SVGElement[] | NodeList | string | null
-type WaapiTargets = MaybeRef<WaapiElementTargets> | MaybeRef<WaapiElementTargets>[]
+type WaapiTargets = MaybeRefOrGetter<WaapiElementTargets> | MaybeRefOrGetter<WaapiElementTargets>[]
 export function normalizeWaapiAnimeTarget(target: WaapiTargets): DOMTargetsParam | null {
   const resolved = toValue(target)
 
@@ -36,7 +36,7 @@ export const sameTargets = (next: unknown, prev: unknown) =>
     ? next.length === prev.length && next.every((entry, index) => entry === prev[index])
     : next === prev
 
-type AnimeTargets = TargetsParam | MaybeElementRef | MaybeElementRef[] | (() => TargetsParam | MaybeElement | MaybeElement[])
+type AnimeTargets = MaybeRefOrGetter<TargetsParam | MaybeElement | MaybeElement[] | MaybeElementRef[]> | MaybeElementRef[]
 export function normalizeAnimeTarget(target: AnimeTargets): TargetsParam {
   const resolved = isReactive(target) ? target : toValue(target)
 
