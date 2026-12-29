@@ -3,16 +3,28 @@ import { resolveEase } from '../../src/runtime/app/experimental/waapi-timeline/e
 
 describe('resolveEase', () => {
   it('passes CSS easings through', () => {
-    expect(resolveEase('ease-out').easing).toBe('ease-out')
-    expect(resolveEase('linear(0, 0.4, 1)').easing).toBe('linear(0, 0.4, 1)')
-    expect(resolveEase('steps(4, end)').easing).toBe('steps(4, end)')
-    expect(resolveEase('cubic-bezier(0.4, 0, 0.2, 1)').easing).toBe('cubic-bezier(0.4, 0, 0.2, 1)')
+    for (const ease of [
+      'linear',
+      'ease',
+      'ease-in',
+      'ease-out',
+      'ease-in-out',
+      'step-start',
+      'step-end',
+      'linear(0, 0.4, 1)',
+      'steps(4, end)',
+      'cubic-bezier(0.4, 0, 0.2, 1)',
+    ]) {
+      expect(resolveEase(ease).easing).toBe(ease)
+    }
   })
 
   it('warns and falls back for non-CSS names', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    expect(resolveEase('outQuad').easing).toBe('linear')
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('unknown ease'))
+    for (const ease of ['outQuad', 'ease-in-quad', 'ease-out-cubic', 'linear-fast', 'cubic-bezier', 'steps']) {
+      expect(resolveEase(ease).easing).toBe('linear')
+    }
+    expect(warn).toHaveBeenCalledTimes(6)
     warn.mockRestore()
   })
 })
