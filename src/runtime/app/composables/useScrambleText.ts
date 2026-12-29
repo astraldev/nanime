@@ -5,7 +5,7 @@ import { trackTargetList } from '../utils/target-list'
 import { snapshotParameters } from '../utils/snapshot-parameters'
 import type { AnimationParams, ScrambleTextParams } from 'animejs'
 import { animate, type JSAnimation } from 'animejs/animation'
-import { keepTime } from 'animejs/utils'
+import { keepPlayhead } from '../utils/keep-playhead'
 import type { NanimeInstanceOptions, ScrambleAnimationParams } from '../public/types'
 import { scrambleText } from 'animejs/text'
 import { AnimationComponentFlags, getAnimationComponentFlag } from '../utils/instance/instance-management'
@@ -43,7 +43,7 @@ export function useScrambleText(
     if (isReduced()) built.complete()
     return built
   }
-  const rebuildAnimation = keepsTime ? keepTime(buildAnimation) : buildAnimation
+  const rebuildAnimation = keepsTime ? keepPlayhead(buildAnimation) : buildAnimation
 
   const animation = shallowRef(animate({}, {}))
   const mounted = useMounted()

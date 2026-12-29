@@ -5,7 +5,7 @@ import { trackTargetList } from '../utils/target-list'
 import { snapshotParameters } from '../utils/snapshot-parameters'
 import type { AnimationParams, TargetsParam } from 'animejs'
 import { animate, type JSAnimation } from 'animejs/animation'
-import { keepTime } from 'animejs/utils'
+import { keepPlayhead } from '../utils/keep-playhead'
 import type { NanimeAnimateOptions } from '../public/types'
 import { AnimationComponentFlags, getAnimationComponentFlag } from '../utils/instance/instance-management'
 import { hasNanimeProxy, markNanimeInstance, unwrapNanimeProxies } from '../utils/proxy'
@@ -44,7 +44,7 @@ export function useAnimate(
 
   const { withReducedMotion } = useReducedMotion()
   const create = (targets: TargetsParam, params: AnimationParams) => animate(targets, withReducedMotion(params))
-  const createKeepingTime = keepsTime ? keepTime(create) : create
+  const createKeepingTime = keepsTime ? keepPlayhead(create) : create
 
   const resolveTargets = () => normalizeAnimeTarget(target)
   const resolveDefaults = useComposableDefaults('animate')
