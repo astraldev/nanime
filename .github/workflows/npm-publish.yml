@@ -61,6 +61,9 @@ jobs:
         run: pnpm run dev:prepare
 
       - name: Publish package
-        run: pnpm publish --no-git-checks
+        run: |
+          version=$(node -p "require('./package.json').version")
+          case "$version" in *-*) tag=beta ;; *) tag=latest ;; esac
+          pnpm publish --no-git-checks --tag "$tag"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
