@@ -1,6 +1,7 @@
 export const headerLinks = [
   { label: 'Guide', sections: ['/getting-started', '/guides'], to: '/getting-started/introduction' },
-  { label: 'API', sections: ['/composables', '/components'], to: '/composables/introduction' },
+  { label: 'Composables', sections: ['/composables'], to: '/composables/introduction' },
+  { label: 'Components', sections: ['/components'], to: '/components/transition' },
   { label: 'Updates', sections: ['/changes'], to: '/changes/changelog' },
 ]
 

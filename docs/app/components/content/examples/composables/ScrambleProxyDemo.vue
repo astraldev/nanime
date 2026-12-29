@@ -9,12 +9,8 @@ const animation = useAnimate(title, {
   duration: 1200,
 })
 
-function replay() {
-  animation.restart()
-}
-
 const actions: ExampleAction[] = [
-  { label: 'Replay', run: replay },
+  { label: 'Replay', run: () => animation.restart() },
 ]
 </script>
 

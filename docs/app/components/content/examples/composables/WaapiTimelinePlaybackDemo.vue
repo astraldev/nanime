@@ -8,7 +8,7 @@ const position = ref(0)
 let frame = 0
 
 const timeline = useWaapiTimeline({
-  defaults: { duration: 1000, ease: 'inOutQuad' },
+  defaults: { duration: 1000, ease: 'ease-in-out' },
 })
 
 timeline

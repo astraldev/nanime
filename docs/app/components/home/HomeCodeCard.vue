@@ -6,8 +6,8 @@ defineProps<{
 </script>
 
 <template>
-  <div class="flex flex-col overflow-hidden rounded-md border border-muted">
-    <div class="flex h-12 items-center justify-between gap-1.5 border-b border-muted bg-default px-4 text-sm/6 text-default">
+  <div class="flex min-w-0 flex-col overflow-hidden">
+    <div class="flex h-12 items-center justify-between gap-1.5 border-b border-muted bg-default px-6 text-sm/6 text-default lg:px-8">
       <span class="flex items-center gap-1.5">
         <UIcon
           name="i-vscode-icons-file-type-vue"
@@ -28,7 +28,7 @@ defineProps<{
         Show on GitHub
       </a>
     </div>
-    <div class="flex-1 [&_button]:hidden [&_pre]:my-0! [&_pre]:h-full [&_pre]:rounded-none! [&_pre]:border-0! [&>div]:my-0! [&>div]:h-full [&_div]:rounded-none! [&_div]:border-0!">
+    <div class="flex-1 [&_button]:hidden [&_pre]:my-0! [&_pre]:h-full [&_pre]:px-6! [&_pre]:py-8! lg:[&_pre]:px-8! [&_pre]:rounded-none! [&_pre]:border-0! [&>div]:my-0! [&>div]:h-full [&_div]:rounded-none! [&_div]:border-0!">
       <slot />
     </div>
   </div>

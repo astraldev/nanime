@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import ExampleWrapper, { type ExampleAction } from '~/components/shared/ExampleWrapper.vue'
 
-const styles = ['fade', 'slide-up', 'slide-down', 'slide-left', 'slide-right', 'scale', 'swap']
+const styles = [
+  'fade',
+  'slide-up',
+  'slide-down',
+  'slide-left',
+  'slide-right',
+  'scale',
+  'swap',
+]
 
 const style = ref('fade')
 const runs = ref(0)
