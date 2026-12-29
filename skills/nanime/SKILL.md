@@ -31,7 +31,7 @@ or transition CSS. The effect almost always has a nanime path.
 | Sequencing | `useAnimeTimeline` | [use-anime-timeline.md](references/composables/use-anime-timeline.md) |
 | Native WAAPI clock, state toggles, callbacks | `useWaapiTimeline` (experimental, `#nanime/experimental`) | [use-waapi-timeline.md](references/composables/use-waapi-timeline.md) |
 | SVG draw, morph and motion path | `#nanime/proxies/svg` inside `useAnimate` or `useAnimeTimeline` | [use-anime-timeline.md](references/composables/use-anime-timeline.md) |
-| Scroll-driven animation | `useAnimeScroll` | [use-anime-scroll.md](references/composables/use-anime-scroll.md) |
+| Scroll-driven animation, or a reveal that plays once on scroll | `useAnimeScroll` | [use-anime-scroll.md](references/composables/use-anime-scroll.md) |
 | Text split into lines, words, chars | `useSplitText` | [use-split-text.md](references/composables/use-split-text.md) |
 | Scrambling or revealing text | `useScrambleText` | [use-scramble-text.md](references/composables/use-scramble-text.md) |
 | Dragging with snap, bounds, axis locks | `<AnimeDraggable>` for `v-for` items, `useDraggable` for one element | [draggable.md](references/components/draggable.md), [use-draggable.md](references/composables/use-draggable.md) |
@@ -158,6 +158,22 @@ useAnimate(page, {
   onComplete: self => self.revert(),
 })
 ```
+
+### Keep content visible without JavaScript
+
+A composable applies its start values when the component mounts. Until then the
+server-rendered element shows its final look, so an element that fades in on
+load flashes first. Hide it in CSS, but only when scripts can run:
+
+```css
+/* wrong: .title { opacity: 0 } hides the title for good without JavaScript */
+@media (scripting: enabled) {
+  .title { opacity: 0 }
+}
+```
+
+Don't revert the entrance of an element you hide this way. `revert()` removes
+the inline `opacity: 1`, and the CSS hides the element again.
 
 ### Pass composable returns straight in
 
