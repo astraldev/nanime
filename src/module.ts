@@ -113,7 +113,7 @@ export default defineNuxtModule<ModuleOptions>({
     name: __name,
     configKey: __configKey,
     compatibility: {
-      nuxt: '>=3.13.5 <5.0.0',
+      nuxt: '>=3.13.1',
     },
   },
   defaults: {
