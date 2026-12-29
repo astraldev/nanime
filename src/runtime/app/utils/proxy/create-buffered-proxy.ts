@@ -11,6 +11,8 @@ export interface BufferedProxyOptions {
   transformArgs?: (method: string, args: any[]) => any[]
   /** Methods whose calls are recorded and re-applied to every later instance */
   replayMethods?: Set<string>
+  /** Custom methods always reachable on the proxy, even before the instance exists */
+  ownMethods?: Record<string, (...args: any[]) => any>
 }
 
 /** createProxy, plus buffering of chainable calls until the instance exists. */
@@ -18,7 +20,7 @@ export function createBufferedProxy<T>(
   objectRef: Ref<T | null>,
   options: BufferedProxyOptions,
 ): { proxy: BufferedProxyReturns<T>, flushBuffer: () => void } {
-  const { chainableMethods, transformArgs, replayMethods } = options
+  const { chainableMethods, transformArgs, replayMethods, ownMethods } = options
   const pending: Array<{ method: string, args: any[] }> = []
   const replayable: Array<{ method: string, args: any[] }> = []
 
@@ -56,7 +58,6 @@ export function createBufferedProxy<T>(
         return Reflect.get(objectRef.value, p)
       }
 
-      // Chainable methods: buffer when null, intercept when live
       if (chainableMethods.has(p)) {
         return (...args: any[]) => {
           if (!objectRef.value) {
@@ -70,7 +71,8 @@ export function createBufferedProxy<T>(
         }
       }
 
-      // Everything else: delegate to real instance
+      if (ownMethods && p in ownMethods) return ownMethods[p]
+
       if (!objectRef.value) return undefined
       const val = Reflect.get(objectRef.value, p)
       if (typeof val === 'function') return val.bind(objectRef.value)

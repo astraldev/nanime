@@ -36,7 +36,7 @@ function animateUntilSettled(layout: AutoLayout | null, params?: LayoutAnimation
   })
 }
 
-function createNanimeLayout(base: AutoLayout, isReduced: IsReducedMotion, current: () => AutoLayout | null): NanimeLayout {
+function createNanimeLayout(base: AutoLayout, isReduced: IsReducedMotion, patch: NanimeLayout['patch']): NanimeLayout {
   const layout = markLayoutAnimations(base, { isReduced })
   const record = layout.record.bind(layout)
   layout.record = () => {
@@ -45,35 +45,7 @@ function createNanimeLayout(base: AutoLayout, isReduced: IsReducedMotion, curren
     interrupted.delete(layout)
     return layout
   }
-  let pending: Promise<void> | null = null
-  let pendingParams: LayoutAnimationParams | undefined
-  return Object.assign(layout, {
-    async patch(callback: () => unknown, animationParams?: LayoutAnimationParams) {
-      if (pending) {
-        const joined = pending
-        if (animationParams) pendingParams = { ...pendingParams, ...animationParams }
-        await callback()
-        return joined
-      }
-      pendingParams = animationParams
-      current()?.record()
-      const updated = (async () => {
-        await callback()
-        await nextTick()
-      })()
-      pending = updated.then(
-        async () => {
-          pending = null
-          await animateUntilSettled(current(), pendingParams)
-        },
-        (error: unknown) => {
-          pending = null
-          throw error
-        },
-      )
-      return pending
-    },
-  })
+  return Object.assign(layout, { patch })
 }
 
 /**
@@ -81,8 +53,9 @@ function createNanimeLayout(base: AutoLayout, isReduced: IsReducedMotion, curren
  * Anime.js `createLayout()`, created when the component mounts and reverted
  * when the scope is disposed.
  *
- * When `target` or `parameters` change, the layout is rebuilt. Methods
- * called before mount run once the layout exists.
+ * When `target` or `parameters` change, the layout is rebuilt. `record()`
+ * called before mount runs once the layout exists. `patch()` called before
+ * mount runs `callback` and waits for `nextTick()` without animating.
  */
 export function useAnimeLayout(
   target: MaybeRef<Parameters<typeof normalizeLayoutTarget>[0]>,
@@ -92,15 +65,50 @@ export function useAnimeLayout(
   const { isReduced } = useReducedMotion()
   const layout = shallowRef<NanimeLayout | null>(null)
 
+  let pending: Promise<void> | null = null
+  let pendingParams: LayoutAnimationParams | undefined
+
+  const patch: NanimeLayout['patch'] = async (callback, animationParams) => {
+    if (!layout.value) {
+      await callback()
+      await nextTick()
+      return
+    }
+    if (pending) {
+      const joined = pending
+      if (animationParams) pendingParams = { ...pendingParams, ...animationParams }
+      await callback()
+      return joined
+    }
+    pendingParams = animationParams
+    layout.value.record()
+    const updated = (async () => {
+      await callback()
+      await nextTick()
+    })()
+    pending = updated.then(
+      async () => {
+        pending = null
+        await animateUntilSettled(layout.value, pendingParams)
+      },
+      (error: unknown) => {
+        pending = null
+        throw error
+      },
+    )
+    return pending
+  }
+
   const { proxy, flushBuffer } = createBufferedProxy<NanimeLayout>(layout, {
     chainableMethods: new Set(['record']),
+    ownMethods: { patch },
   })
 
   const resolveRoot = () => normalizeLayoutTarget(toValue(target))
   const resolveParameters = (): AnimeLayoutParams => toValue(parameters) || {}
 
   const attach = (base: AutoLayout) => {
-    layout.value = createNanimeLayout(base, isReduced, () => layout.value)
+    layout.value = createNanimeLayout(base, isReduced, patch)
     flushBuffer()
   }
 
