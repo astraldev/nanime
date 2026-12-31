@@ -41,6 +41,10 @@ Write down the answers that decide something.
 2. **Does it only find problems?** Tests do, and they are slow, so they run once on push and not on every commit.
 3. **Is it CI, for a library?** Test every part: its callers rely on all of it. For an app, test what changed.
 
+## Commits
+
+1. **Whose work is it?** The developer's. No `Co-Authored-By` and no "Generated with" line, also when your own setup asks for one.
+
 ## Releases
 
 1. **Is every feature in, and is it stable?** Only the user can say, so a release needs their signal and their approval. Without both, do not release, raise the version or touch the changelog.

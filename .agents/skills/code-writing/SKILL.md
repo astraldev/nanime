@@ -11,7 +11,7 @@ This file holds the working agreement and points to the rest. The questions abou
 
 This developer writes short messages and means what they say. Take the words literally, because there is no hidden message in them.
 
-1. **Which thing do they mean?** "Move the icon" says what to do, but the app may have several icons. If more than one thing matches the words, ask which one, in one line.
+1. **Which thing do they mean?** "Move the icon" says what to do, but the app may have several icons. If more than one thing matches the words, ask which one, in one line. "Revert it" and "my original" need this most: the original may be the last commit, or edits that were there before you came.
 2. **Am I adding an instruction they did not give?** "Do it in checkout" says where to work, and checkout may be a folder, a branch or a feature. The sentence does not say that other code must stay as it is, or which file should own the result.
 3. **Which verb did they use?** "Edit" does not mean create a new one, and "reword" does not mean rewrite the page. Do what the verb says and nothing more.
 4. **Are they asking, or suggesting?** "Can we do this?" and "what is this file for?" ask for an answer, so answer and change nothing. "Should this not be a list?" suggests a change. If the suggestion is right, make the change without a long explanation. If it is wrong, reply "not really" and give the reason.
@@ -19,6 +19,7 @@ This developer writes short messages and means what they say. Take the words lit
 6. **Can I find the answer in the code?** Then look there instead of asking. Ask only about what the developer alone can decide, in words they can follow without opening the code.
 7. **Did they change or delete something since my last edit?** Check `git diff` before each follow-up, and never put back what they removed.
 8. **Did they correct one thing?** Fix the same mistake everywhere it appears. If they say "only this one", change only that one, and name the others you left.
+9. **What was the chat about just before this message, and what does the message settle in it?** A reply to a question answers that question, whoever asked it. Agreeing with an idea that is still being discussed is not a request to build it.
 
 ## What kind of work is this?
 
@@ -40,7 +41,10 @@ Do this before you build anything. Do it again each time a new message changes y
 
 1. **Which parts does this feature pass through, from the lowest to the highest?** List them in order: the type, the code that holds the state, the request, the link, the component, the page. Next to each part, note the job it already does for the features that exist today.
 2. **Which steps of my plan does one of those parts already do for the others?** A plan to add gift cards on the checkout page may keep a list of cards, work out a total and show a "remove" button. The cart already does all three for discounts, so this plan builds them a second time.
-3. **What is the plan if that part does those steps?** Write this second plan, even when it edits shared code. For both plans, compare what each one adds and what each one builds again. One edited file is not the smaller change if that file repeats the work of two others.
+3. **For each thing you add, which existing part comes closest to doing it, and what stops you from extending that part?** Controls, helpers and options count too.
+4. **What is the plan if that part does those steps?** Write this second plan, even when it edits shared code. For both plans, compare what each one adds and what each one builds again. One edited file is not the smaller change if that file repeats the work of two others.
+5. **If no part does them yet, what is the smallest addition to a shared part that would halve the code outside it?** Then ask whether that addition names your feature. The shared part gets what any feature could use, and your feature keeps its own rule.
+6. **When the next feature comes, which files that are not its own will it have to edit?** Ask this most of all in an empty project, where there is nothing to reuse yet and the first feature easily becomes the core. A cart that has a field for discounts and a field for gift cards is edited again for every new kind. Name two features that could come next. Each should need its own files and one line that adds it. If one does not fit, writing that down settles nothing: change the design, or ask whether that feature is coming.
 
 Show the user the plan you chose, and say in a line or two what the other one would have cost. If their words seem to rule out the better plan, show both and ask. If you are dropping a plan you already gave them, say so and wait.
 
@@ -53,6 +57,7 @@ The plan you show has the steps in one line, the file that holds each value, and
 - **Ask** when neither these files nor the project show which way the developer would go. Give the options, and the one you would pick.
 - **Argue once** when the request goes against these files. Say which question it fails, why that matters here, and what you would do instead. If you rule something out, say what would make it possible. Then follow their choice. Ask whether a feature is worth building only when they sound unsure about it themselves.
 - **Ask before** a commit, a push, a release, or a command the project does not already allow.
+- **Tell them at once** when you need a key, a login or anything else only they can give. Do not look for a way around it. Carry on with the work that does not need it.
 
 An agent that cannot wait for an answer puts the plan and its objections at the top of its report. A small edit needs no plan.
 
