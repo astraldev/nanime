@@ -21,20 +21,20 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return prototype === Object.prototype || prototype === null
 }
 
-function zeroTimings(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(zeroTimings)
+function reduceTimings(value: unknown, duration: number): unknown {
+  if (Array.isArray(value)) return value.map(entry => reduceTimings(entry, duration))
   if (!isPlainObject(value)) return value
   const copy = { ...value }
-  for (const [key, child] of Object.entries(copy)) copy[key] = zeroTimings(child)
-  if ('duration' in copy) copy.duration = 0
+  for (const [key, child] of Object.entries(copy)) copy[key] = reduceTimings(child, duration)
+  if ('duration' in copy) copy.duration = duration
   if ('delay' in copy) copy.delay = 0
   if ('ease' in copy) copy.ease = 'linear'
   return copy
 }
 
-export function zeroNestedTimings<Params extends object>(params: Params): Params {
+function reduceNestedTimings<Params extends object>(params: Params, duration: number): Params {
   const copy = { ...params }
-  for (const [key, child] of Object.entries(copy)) Reflect.set(copy, key, zeroTimings(child))
+  for (const [key, child] of Object.entries(copy)) Reflect.set(copy, key, reduceTimings(child, duration))
   return copy
 }
 
@@ -47,9 +47,9 @@ export function useReducedMotion() {
     return setting === 'always' || (setting === 'system' && systemPrefersReduced)
   }
 
-  function withReducedMotion<Params extends object>(params: Params): Params {
+  function withReducedMotion<Params extends object>(params: Params, duration = 0): Params {
     if (!isReduced()) return params
-    return Object.assign(zeroNestedTimings(params), { duration: 0, delay: 0, loopDelay: 0, loop: 0, ease: 'linear' })
+    return Object.assign(reduceNestedTimings(params, duration), { duration, delay: 0, loopDelay: 0, loop: 0, ease: 'linear' })
   }
 
   return { isReduced, withReducedMotion }

@@ -1,10 +1,11 @@
 import { tryOnScopeDispose, useMounted } from '../utils/vue-helpers'
-import { shallowReactive, shallowRef, toValue, watch, nextTick, type MaybeRefOrGetter } from 'vue'
+import { getCurrentScope, shallowReactive, shallowRef, toValue, watch, nextTick, type MaybeRefOrGetter } from 'vue'
 import type { TimelineParams } from 'animejs'
 import { createTimeline, type Timeline } from 'animejs/timeline'
-import { keepTime } from 'animejs/utils'
+import { rebuildAtPlayhead } from '../utils/keep-playhead'
 import type { NanimeInstanceOptions } from '../public/types'
-import { normalizeAnimeTarget } from '../utils/targets'
+import { normalizeAnimeTarget, sameTargets } from '../utils/targets'
+import { trackTargetList } from '../utils/target-list'
 import { createBufferedProxy, hasNanimeProxy, resolveNanimeInstance, unwrapNanimeProxies, type BufferedProxyReturns } from '../utils/proxy'
 import { AnimationComponentFlags, getAnimationComponentFlag } from '../utils/instance/instance-management'
 import { resolveRebuild } from '../utils/global-options'
@@ -29,6 +30,8 @@ const TARGET_METHODS = new Set(['set', 'remove'])
 
 const callbacks = [...SHARED_ANIME_JS_CALLBACKS]
 
+type TimelineTarget = Parameters<typeof normalizeAnimeTarget>[0]
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -38,8 +41,8 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
  * reverts it when the scope is disposed.
  *
  * `add()`, `set()` and `remove()` take template refs, component refs and
- * getters as targets, as well as selectors. When `parameters` change, the
- * timeline is rebuilt, and `rebuild: 'keepTime'` keeps its playhead. Methods
+ * getters as targets, as well as selectors. When `parameters` or a target ref
+ * passed to `add()` or `set()` changes, the timeline is rebuilt, and `rebuild: 'keepTime'` keeps its playhead. Methods
  * called before mount run once the timeline exists.
  */
 export function useAnimeTimeline(
@@ -53,20 +56,28 @@ export function useAnimeTimeline(
 
   const { isReduced, withReducedMotion } = useReducedMotion()
   const synced = shallowReactive(new Set<unknown>())
+  const trackedTargets = shallowReactive(new Set<TimelineTarget>())
+
+  const scope = getCurrentScope()
+
+  const rebuildOnTargetChange = (source: TimelineTarget) => {
+    if (!scope?.active || trackedTargets.has(source)) return
+    trackedTargets.add(source)
+    scope.run(() => trackTargetList(source))
+  }
 
   const { proxy, flushBuffer } = createBufferedProxy<Timeline>(timeline, {
     chainableMethods: CHAINABLE_METHODS,
     replayMethods: CONTENT_METHODS,
     transformArgs: (method, args) => {
-      // add(targets, animParams, position?) — normalize when second arg is AnimationParams
       if (method === 'add' && args.length >= 2 && isPlainObject(args[1])) {
+        rebuildOnTargetChange(args[0])
         return [normalizeAnimeTarget(args[0]), withReducedMotion(args[1]), ...args.slice(2)]
       }
-      // set(targets, params, position?) and remove(targets, propertyName?)
       if (TARGET_METHODS.has(method)) {
+        if (method === 'set') rebuildOnTargetChange(args[0])
         return [normalizeAnimeTarget(args[0]), ...args.slice(1)]
       }
-      // sync(nanimeProxy, position?) — unwrap nanime proxy to raw instance
       if (method === 'sync' && args.length >= 1) {
         synced.add(args[0])
         return [resolveNanimeInstance(args[0]), ...args.slice(1)]
@@ -88,9 +99,8 @@ export function useAnimeTimeline(
     flushBuffer()
     return next
   }
-  const buildKeepingTime = keepTime(buildTimeline)
 
-  const rebuildTimeline = (params: TimelineParams) => {
+  const rebuildTimeline = (params: TimelineParams, keeps: 'progress' | 'time' = 'progress') => {
     if (hasNanimeProxy(toValue(parameters) || {})) {
       timeline.value?.cancel()
       buildTimeline(params)
@@ -102,7 +112,7 @@ export function useAnimeTimeline(
       return
     }
     const wasPaused = timeline.value?.paused
-    const next = buildKeepingTime(params)
+    const next = rebuildAtPlayhead(timeline.value, () => buildTimeline(params), { keeps })
     if (wasPaused === false) next.resume()
     else if (wasPaused) next.pause()
   }
@@ -126,6 +136,14 @@ export function useAnimeTimeline(
       (instances, previousInstances) => {
         if (!timeline.value || !previousInstances.some((instance, index) => instances[index] !== instance)) return
         rebuildTimeline(resolveParameters())
+      },
+    )
+
+    watch(
+      () => [...trackedTargets].map(source => normalizeAnimeTarget(source)),
+      (nextTargets, previousTargets) => {
+        if (!timeline.value || !previousTargets.some((prev, index) => !sameTargets(nextTargets[index], prev))) return
+        rebuildTimeline(resolveParameters(), 'time')
       },
     )
   }

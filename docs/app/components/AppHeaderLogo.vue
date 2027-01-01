@@ -27,6 +27,7 @@ tl
       text: 'nanime',
       chars: 'braille',
       cursor: '_',
+      override: false,
     }),
   })
   // slight delay

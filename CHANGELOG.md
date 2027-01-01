@@ -1,5 +1,145 @@
 # Changelog
 
+## v0.5.0
+
+[compare changes](https://github.com/astraldev/nanime/compare/v0.4.2...v0.5.0)
+
+### 🚀 Enhancements
+
+- **waapi-timeline:** Pass the direction to callbacks, add releaseAt and onComplete ([1c5ea82](https://github.com/astraldev/nanime/commit/1c5ea82))
+- Add useAnimeTimer composable ([8a1a7e3](https://github.com/astraldev/nanime/commit/8a1a7e3))
+- **deps:** ⚠️  Support AnimeJS v5 alongside v4 ([6142efa](https://github.com/astraldev/nanime/commit/6142efa))
+- **use-draggable:** Accept a ref or getter as options, and add AnimeDraggable ([f2fbca4](https://github.com/astraldev/nanime/commit/f2fbca4))
+- Accept Nuxt 3.13.1 and later ([0806cbc](https://github.com/astraldev/nanime/commit/0806cbc))
+- **use-animatable:** Let setters run before the element exists ([035c34d](https://github.com/astraldev/nanime/commit/035c34d))
+- **use-anime-timeline:** Rebuild when the target ref of a step changes ([d1979e2](https://github.com/astraldev/nanime/commit/d1979e2))
+
+### 🔥 Performance
+
+- **docs:** Drop route prefetch links in production and label the menu toggle ([1fe6b7b](https://github.com/astraldev/nanime/commit/1fe6b7b))
+
+### 🩹 Fixes
+
+- **module:** Shorten the auto-import clash warning and link to the fix ([3b045ef](https://github.com/astraldev/nanime/commit/3b045ef))
+- **rebuild:** Keep the playhead when duration changes with keepTime ([06ab567](https://github.com/astraldev/nanime/commit/06ab567))
+- **targets:** Stop writing to computed target lists, and accept getters in useWaapiAnimate ([3a065fb](https://github.com/astraldev/nanime/commit/3a065fb))
+- **use-anime-scroll:** Keep the link when the linked animation rebuilds ([aec424a](https://github.com/astraldev/nanime/commit/aec424a))
+- **use-anime-layout:** Run the patch() callback when called before mount ([4c76e06](https://github.com/astraldev/nanime/commit/4c76e06))
+- **waapi-timeline:** Warn for easings that only start like a CSS easing ([e413320](https://github.com/astraldev/nanime/commit/e413320))
+- **transition-group:** Stagger entering items in DOM order when every item is replaced ([e9eac00](https://github.com/astraldev/nanime/commit/e9eac00))
+- **transition-group:** Keep the list in place when a move starts and its items have margins ([0b5b1fb](https://github.com/astraldev/nanime/commit/0b5b1fb))
+- **use-animate:** Show an element revealed on scroll when reduced motion is on ([a9f1e54](https://github.com/astraldev/nanime/commit/a9f1e54))
+
+### 📖 Documentation
+
+- **changelog:** Add release dates to 0.4.0, 0.4.1 and 0.4.2 ([4588234](https://github.com/astraldev/nanime/commit/4588234))
+- **waapi-timeline:** Document direction callbacks, releaseAt and onComplete ([e984d01](https://github.com/astraldev/nanime/commit/e984d01))
+- **useAnimeTimer:** Add the composable page and demo ([2382518](https://github.com/astraldev/nanime/commit/2382518))
+- **configuration:** Update the auto-import clash warning output ([63214d5](https://github.com/astraldev/nanime/commit/63214d5))
+- **skill:** Add useAnimeTimer, removed bindings, draggable and CSS keyframe notes ([f7c9c3d](https://github.com/astraldev/nanime/commit/f7c9c3d))
+- **agents:** Note docs app styles that reach playground pages ([f4019b7](https://github.com/astraldev/nanime/commit/f4019b7))
+- **skill:** Cover useAnimeTimer, AnimeDraggable, performance and entrance cleanup ([0cf49bb](https://github.com/astraldev/nanime/commit/0cf49bb))
+- Rewrite the pages for 0.5.0 and group the changelog by type ([7411eca](https://github.com/astraldev/nanime/commit/7411eca))
+- **site:** Redesign the homepage, header, footer and sidebar ([f96f026](https://github.com/astraldev/nanime/commit/f96f026))
+- **skill:** Cover scroll reveals, animating children and content without JavaScript ([ecad8b0](https://github.com/astraldev/nanime/commit/ecad8b0))
+- **draggable:** Describe what the component does instead of what visitors do ([4d97098](https://github.com/astraldev/nanime/commit/4d97098))
+- **changelog:** List the timeline restart on v-if as a breaking change ([94b64bf](https://github.com/astraldev/nanime/commit/94b64bf))
+- **use-draggable:** Say that every option is reactive ([5434201](https://github.com/astraldev/nanime/commit/5434201))
+- **use-draggable:** Say how to change an option and what happens to a drag ([2dd6443](https://github.com/astraldev/nanime/commit/2dd6443))
+- Remove the Updated badge from every page ([2c2347d](https://github.com/astraldev/nanime/commit/2c2347d))
+- **draggable:** Rewrite the page and add a demo that puts an item back ([96959f6](https://github.com/astraldev/nanime/commit/96959f6))
+- Date the 0.5.0 release ([66d97a9](https://github.com/astraldev/nanime/commit/66d97a9))
+
+### 📦 Build
+
+- **deps:** Move to nuxt 4.7 and module-builder 2, clear security advisories ([7d7ea8e](https://github.com/astraldev/nanime/commit/7d7ea8e))
+- **deps:** Bump node-forge ([7526d5e](https://github.com/astraldev/nanime/commit/7526d5e))
+
+### 🏡 Chore
+
+- Tidy agent skills and run types and tests before a push ([b1509ad](https://github.com/astraldev/nanime/commit/b1509ad))
+- Move the lefthook config to .config ([4f5b58e](https://github.com/astraldev/nanime/commit/4f5b58e))
+- Keep AGENTS.md as the only agent file and remove the unused draft icon ([1a8d34b](https://github.com/astraldev/nanime/commit/1a8d34b))
+- **release:** V0.5.0-beta.1 ([d62f7df](https://github.com/astraldev/nanime/commit/d62f7df))
+- **skills:** Update code-writing from astraldev/code-writing ([b261fd6](https://github.com/astraldev/nanime/commit/b261fd6))
+
+### 🤖 CI
+
+- Publish prerelease versions under the beta tag ([9c88441](https://github.com/astraldev/nanime/commit/9c88441))
+
+#### ⚠️ Breaking Changes
+
+- **deps:** ⚠️  Support AnimeJS v5 alongside v4 ([6142efa](https://github.com/astraldev/nanime/commit/6142efa))
+
+### ❤️ Contributors
+
+- Ekure Edem
+
+## v0.5.0-beta.1
+
+[compare changes](https://github.com/astraldev/nanime/compare/v0.4.2...v0.5.0-beta.1)
+
+### 🚀 Enhancements
+
+- **waapi-timeline:** Pass the direction to callbacks, add releaseAt and onComplete ([1c5ea82](https://github.com/astraldev/nanime/commit/1c5ea82))
+- Add useAnimeTimer composable ([8a1a7e3](https://github.com/astraldev/nanime/commit/8a1a7e3))
+- **deps:** ⚠️  Support AnimeJS v5 alongside v4 ([6142efa](https://github.com/astraldev/nanime/commit/6142efa))
+- **use-draggable:** Accept a ref or getter as options, and add AnimeDraggable ([f2fbca4](https://github.com/astraldev/nanime/commit/f2fbca4))
+- Accept Nuxt 3.13.1 and later ([0806cbc](https://github.com/astraldev/nanime/commit/0806cbc))
+- **use-animatable:** Let setters run before the element exists ([035c34d](https://github.com/astraldev/nanime/commit/035c34d))
+- **use-anime-timeline:** Rebuild when the target ref of a step changes ([d1979e2](https://github.com/astraldev/nanime/commit/d1979e2))
+
+### 🔥 Performance
+
+- **docs:** Drop route prefetch links in production and label the menu toggle ([1fe6b7b](https://github.com/astraldev/nanime/commit/1fe6b7b))
+
+### 🩹 Fixes
+
+- **module:** Shorten the auto-import clash warning and link to the fix ([3b045ef](https://github.com/astraldev/nanime/commit/3b045ef))
+- **rebuild:** Keep the playhead when duration changes with keepTime ([06ab567](https://github.com/astraldev/nanime/commit/06ab567))
+- **targets:** Stop writing to computed target lists, and accept getters in useWaapiAnimate ([3a065fb](https://github.com/astraldev/nanime/commit/3a065fb))
+- **use-anime-scroll:** Keep the link when the linked animation rebuilds ([aec424a](https://github.com/astraldev/nanime/commit/aec424a))
+- **use-anime-layout:** Run the patch() callback when called before mount ([4c76e06](https://github.com/astraldev/nanime/commit/4c76e06))
+- **waapi-timeline:** Warn for easings that only start like a CSS easing ([e413320](https://github.com/astraldev/nanime/commit/e413320))
+- **transition-group:** Stagger entering items in DOM order when every item is replaced ([e9eac00](https://github.com/astraldev/nanime/commit/e9eac00))
+- **transition-group:** Keep the list in place when a move starts and its items have margins ([0b5b1fb](https://github.com/astraldev/nanime/commit/0b5b1fb))
+- **use-animate:** Show an element revealed on scroll when reduced motion is on ([a9f1e54](https://github.com/astraldev/nanime/commit/a9f1e54))
+
+### 📖 Documentation
+
+- **changelog:** Add release dates to 0.4.0, 0.4.1 and 0.4.2 ([4588234](https://github.com/astraldev/nanime/commit/4588234))
+- **waapi-timeline:** Document direction callbacks, releaseAt and onComplete ([e984d01](https://github.com/astraldev/nanime/commit/e984d01))
+- **useAnimeTimer:** Add the composable page and demo ([2382518](https://github.com/astraldev/nanime/commit/2382518))
+- **configuration:** Update the auto-import clash warning output ([63214d5](https://github.com/astraldev/nanime/commit/63214d5))
+- **skill:** Add useAnimeTimer, removed bindings, draggable and CSS keyframe notes ([f7c9c3d](https://github.com/astraldev/nanime/commit/f7c9c3d))
+- **agents:** Note docs app styles that reach playground pages ([f4019b7](https://github.com/astraldev/nanime/commit/f4019b7))
+- **skill:** Cover useAnimeTimer, AnimeDraggable, performance and entrance cleanup ([0cf49bb](https://github.com/astraldev/nanime/commit/0cf49bb))
+- Rewrite the pages for 0.5.0 and group the changelog by type ([7411eca](https://github.com/astraldev/nanime/commit/7411eca))
+- **site:** Redesign the homepage, header, footer and sidebar ([f96f026](https://github.com/astraldev/nanime/commit/f96f026))
+- **skill:** Cover scroll reveals, animating children and content without JavaScript ([ecad8b0](https://github.com/astraldev/nanime/commit/ecad8b0))
+
+### 📦 Build
+
+- **deps:** Move to nuxt 4.7 and module-builder 2, clear security advisories ([7d7ea8e](https://github.com/astraldev/nanime/commit/7d7ea8e))
+
+### 🏡 Chore
+
+- Tidy agent skills and run types and tests before a push ([b1509ad](https://github.com/astraldev/nanime/commit/b1509ad))
+- Move the lefthook config to .config ([4f5b58e](https://github.com/astraldev/nanime/commit/4f5b58e))
+- Keep AGENTS.md as the only agent file and remove the unused draft icon ([1a8d34b](https://github.com/astraldev/nanime/commit/1a8d34b))
+
+### 🤖 CI
+
+- Publish prerelease versions under the beta tag ([9c88441](https://github.com/astraldev/nanime/commit/9c88441))
+
+#### ⚠️ Breaking Changes
+
+- **deps:** ⚠️  Support AnimeJS v5 alongside v4 ([6142efa](https://github.com/astraldev/nanime/commit/6142efa))
+
+### ❤️ Contributors
+
+- Ekure Edem ([@astraldev](https://github.com/astraldev))
+
 ## v0.4.2
 
 [compare changes](https://github.com/astraldev/nanime/compare/v0.4.1...v0.4.2)

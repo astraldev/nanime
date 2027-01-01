@@ -1,4 +1,4 @@
-const CSS_EASE = /^(?:linear|ease|ease-in|ease-out|ease-in-out|cubic-bezier|steps|step-start|step-end)\b/
+const CSS_EASE = /^(?:linear|ease|ease-in|ease-out|ease-in-out|step-start|step-end|(?:linear|cubic-bezier|steps)\(.+\))$/
 
 export interface ResolvedEase {
   easing: string

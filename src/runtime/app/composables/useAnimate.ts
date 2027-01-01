@@ -5,7 +5,7 @@ import { trackTargetList } from '../utils/target-list'
 import { snapshotParameters } from '../utils/snapshot-parameters'
 import type { AnimationParams, TargetsParam } from 'animejs'
 import { animate, type JSAnimation } from 'animejs/animation'
-import { keepTime } from 'animejs/utils'
+import { keepPlayhead } from '../utils/keep-playhead'
 import type { NanimeAnimateOptions } from '../public/types'
 import { AnimationComponentFlags, getAnimationComponentFlag } from '../utils/instance/instance-management'
 import { hasNanimeProxy, markNanimeInstance, unwrapNanimeProxies } from '../utils/proxy'
@@ -21,6 +21,9 @@ function hasBlendComposition(params: AnimationParams) {
   if (params.composition === 'blend') return true
   return Object.values(params).some(value => typeof value === 'object' && value !== null && 'composition' in value && value.composition === 'blend')
 }
+
+const isPlayedByScroll = (autoplay: AnimationParams['autoplay']) =>
+  typeof autoplay === 'object' && autoplay?.syncSmooth === null && autoplay.syncEase === null
 
 /**
  * Runs an AnimeJS `animate()` on `target` when the component mounts and
@@ -43,8 +46,9 @@ export function useAnimate(
   const keepsValue = rebuild === 'keepValue'
 
   const { withReducedMotion } = useReducedMotion()
-  const create = (targets: TargetsParam, params: AnimationParams) => animate(targets, withReducedMotion(params))
-  const createKeepingTime = keepsTime ? keepTime(create) : create
+  const create = (targets: TargetsParam, params: AnimationParams) =>
+    animate(targets, withReducedMotion(params, isPlayedByScroll(params.autoplay) ? 1 : 0))
+  const createKeepingTime = keepsTime ? keepPlayhead(create) : create
 
   const resolveTargets = () => normalizeAnimeTarget(target)
   const resolveDefaults = useComposableDefaults('animate')

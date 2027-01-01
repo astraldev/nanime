@@ -11,8 +11,7 @@ export interface ModuleOptions {
    */
   composables: boolean
   /**
-   * Register `<AnimeTransition>`, `<AnimeTransitionGroup>` and
-   * `<AnimeLayoutGroup>`.
+   * Register the nanime components.
    * @default true
    */
   components: boolean
@@ -53,6 +52,11 @@ function withPrefix(name: string, prefix: string) {
   const word = prefix.charAt(0).toUpperCase() + prefix.slice(1)
   const verb = /^[a-z]+/.exec(name)?.[0] ?? ''
   return `${verb}${word}${name.slice(verb.length)}`
+}
+
+function docsLink(url: string, label: string) {
+  if (!process.stdout.isTTY || process.env.CI) return url
+  return `\u001B]8;;${url}\u001B\\${label}\u001B]8;;\u001B\\`
 }
 
 function aliasFor(name: string, aliases: ModuleOptions['aliases']) {
@@ -109,7 +113,7 @@ export default defineNuxtModule<ModuleOptions>({
     name: __name,
     configKey: __configKey,
     compatibility: {
-      nuxt: '>=3.13.5 <5.0.0',
+      nuxt: '>=3.13.1',
     },
   },
   defaults: {
@@ -168,8 +172,8 @@ export default defineNuxtModule<ModuleOptions>({
             }
             const winner = sameName.reduceRight((best, other) => (other.priority ?? 1) > (best.priority ?? 1) ? other : best)
             const sources = [...new Set(others.map(other => `\`${label(other.from)}\``))].join(', ')
-            const gets = isNanime(winner) ? 'nanime\'s' : `\`${label(winner.from)}\`'s`
-            lines.push(`  - \`${entry.name}\` is also auto-imported from ${sources}. The app gets ${gets}. \`aliases: true\` renames nanime's to \`${aliasFor(entry.name, true)}\`.`)
+            const gets = isNanime(winner) ? 'that of nanime' : `that of \`${label(winner.from)}\``
+            lines.push(`  - \`${entry.name}\` is also auto-imported from ${sources}, so auto-imports will be ${gets}.`)
           }
           if (warned || !lines.length) return
           warned = true
@@ -177,13 +181,14 @@ export default defineNuxtModule<ModuleOptions>({
             'Other auto-imports use the same names as nanime composables:',
             ...lines,
             'Set `nanime.aliases` to rename them, or import the one you need explicitly.',
+            `You can change this in \`nuxt.config.ts\`. See ${docsLink('https://nanimejs.netlify.app/guides/configuration#fix-auto-import-name-clashes', 'Fix auto-import name clashes')}`,
           ].join('\n'))
         })
       })
     }
 
     if (_options.components) {
-      for (const name of ['AnimeTransition', 'AnimeTransitionGroup', 'AnimeLayoutGroup']) {
+      for (const name of ['AnimeTransition', 'AnimeTransitionGroup', 'AnimeLayoutGroup', 'AnimeDraggable', 'AnimeDraggableHandle', 'AnimeDraggableContainer']) {
         addComponent({ name, filePath: resolver.resolve(`./runtime/app/components/${name}`) })
       }
     }

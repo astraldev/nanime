@@ -55,7 +55,7 @@ useAnimate([drawable], {
           />
         </svg>
         <Icon
-          name="lucide:lightbulb"
+          name="hugeicons:idea-01"
           class="absolute left-[2300px] top-1/2 size-10 -translate-x-1/2 -translate-y-1/2"
         />
       </div>

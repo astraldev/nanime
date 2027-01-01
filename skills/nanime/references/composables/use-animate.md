@@ -63,3 +63,18 @@ useAnimate(
 A getter over a `v-for` ref array changes identity whenever the list grows.
 That rebuilds the animation, so every card replays. The getter above tracks
 only `grid`, which settles once at mount.
+
+## Recreating CSS keyframes
+
+Percentage keyframes (`keyframes: { '0%': {...}, '60%': {...} }`) map onto CSS
+`@keyframes`. A `fill` or `color` tween blends its channels in pseudo-linear
+space, so it passes through different mid-colours than CSS, which blends in
+sRGB. To match CSS, tween a number and let CSS mix the colour:
+
+```ts
+useAnimate(letter, { keyframes: { '0%': { '--mix': 0 }, '50%': { '--mix': 1 } } })
+```
+
+```css
+.letter { fill: color-mix(in srgb, #32e6e2 calc(var(--mix) * 100%), #fff); }
+```

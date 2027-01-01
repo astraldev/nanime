@@ -7,7 +7,10 @@ import { useScrub } from '~/showcase/pens/scroll'
 
 definePageMeta({ layout: false, header: false, footer: false })
 
-useHead({ title: 'Pens' })
+useSeoMeta({
+  title: 'Pens: scroll-driven 3D pen showcase',
+  description: 'Interactive scroll-driven Three.js and Anime.js timeline showcase built with nanime useAnimeTimeline and useAnimeScroll.',
+})
 
 const TAU = Math.PI * 2
 // One screen of scroll on the flight timeline.

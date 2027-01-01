@@ -1,11 +1,12 @@
 {
-  "version": 1,
   "skills": {
-    "motion-design": {
-      "source": "LottieFiles/motion-design-skill",
-      "sourceType": "github",
-      "skillPath": "skills/motion-design/SKILL.md",
-      "computedHash": "9fcf9130cc46ee8fd1d8e09a9263347a9d76efbcbfa46591cc4cefaf19bbb453"
+    "code-writing": {
+      "commit": "f5d436a61329896458e010d8b98c751314bff173",
+      "computedHash": "d965130c9773db7b8e50394d7817f080435ef8708637313180c52a2ea7962e01",
+      "skillPath": "skills/code-writing/SKILL.md",
+      "source": "astraldev/code-writing",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

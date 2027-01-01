@@ -1,52 +1,51 @@
 <script setup lang="ts">
 import ExampleWrapper, { type ExampleAction } from '~/components/shared/ExampleWrapper.vue'
 
-const restartBox = useTemplateRef('restartBox')
-const keepTimeBox = useTemplateRef('keepTimeBox')
-const scale = ref(1)
+const restartBoxes = useTemplateRef('restartBoxes')
+const keepTimeBoxes = useTemplateRef('keepTimeBoxes')
+const count = ref(3)
 
-function grow() {
-  scale.value = 1.5
-}
-
-function shrink() {
-  scale.value = 1
-}
-
-const params = () => ({
-  x: 240,
-  scale: scale.value,
-  duration: 2000,
+const params = {
+  y: 24,
+  duration: 1200,
   ease: 'inOutQuad',
   alternate: true,
   loop: true,
-})
+}
 
-useAnimate(restartBox, params)
-useAnimate(keepTimeBox, params, { rebuild: 'keepTime' })
+useAnimate(restartBoxes, params)
+useAnimate(keepTimeBoxes, params, { rebuild: 'keepTime' })
 
-const actions = computed<ExampleAction[]>(() => [
-  { label: 'Grow', run: grow, active: scale.value === 1.5 },
-  { label: 'Shrink', run: shrink, active: scale.value === 1 },
-])
+const actions: ExampleAction[] = [
+  { label: 'Add item', run: () => (count.value = Math.min(5, count.value + 1)) },
+  { label: 'Remove item', run: () => (count.value = Math.max(1, count.value - 1)) },
+]
 </script>
 
 <template>
   <ExampleWrapper :actions="actions">
-    <div class="flex flex-col gap-3 font-mono text-xs">
-      <div class="flex flex-col gap-1">
-        <span>rebuild: 'restart'</span>
-        <div
-          ref="restartBox"
-          class="size-10 rounded-lg bg-primary"
-        />
+    <div class="grid gap-6 font-mono text-xs sm:grid-cols-2">
+      <div class="flex flex-col gap-3">
+        <span>'restart'</span>
+        <div class="flex h-16 gap-2">
+          <div
+            v-for="item in count"
+            :key="item"
+            ref="restartBoxes"
+            class="size-10 rounded-lg bg-primary"
+          />
+        </div>
       </div>
-      <div class="flex flex-col gap-1">
-        <span>rebuild: 'keepTime'</span>
-        <div
-          ref="keepTimeBox"
-          class="size-10 rounded-lg bg-primary"
-        />
+      <div class="flex flex-col gap-3">
+        <span>'keepTime'</span>
+        <div class="flex h-16 gap-2">
+          <div
+            v-for="item in count"
+            :key="item"
+            ref="keepTimeBoxes"
+            class="size-10 rounded-lg bg-primary"
+          />
+        </div>
       </div>
     </div>
   </ExampleWrapper>

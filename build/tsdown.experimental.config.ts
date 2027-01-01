@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'tsdown'
-import { sharedConfig } from './shared/tsdown'
+import { sharedConfig } from './shared/tsdown.ts'
 
 export default defineConfig({
   ...sharedConfig('experimental', '../experimental/tsconfig.json'),

@@ -2,6 +2,7 @@ import { resolveEase } from './easing'
 import { resolveAt, type PointTime, type PositionContext } from './position'
 import type {
   WaapiTimelineDefaults,
+  WaapiTimelineDirection,
   WaapiTimelineFrame,
   WaapiTimelinePair,
   WaapiTimelinePosition,
@@ -27,7 +28,7 @@ export interface RegisteredTween {
 
 export interface RegisteredCallback {
   kind: 'callback'
-  fn: () => void
+  fn: (direction: WaapiTimelineDirection) => void
   at: WaapiTimelinePosition | undefined
 }
 
@@ -48,7 +49,7 @@ export interface ResolvedTween {
 }
 
 export interface ResolvedCallback {
-  fn: () => void
+  fn: (direction: WaapiTimelineDirection) => void
   time: number
 }
 

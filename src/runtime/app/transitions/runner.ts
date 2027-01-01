@@ -2,7 +2,7 @@ import type { FunctionValue } from 'animejs'
 import { animate, type JSAnimation } from 'animejs/animation'
 import { waapi, type WAAPIAnimation } from 'animejs/waapi'
 import type { BaseTransitionProps } from 'vue'
-import { SHARED_ANIME_JS_CALLBACKS } from '../utils/instance/shared-callbacks'
+import { mergeCallbacks, SHARED_ANIME_JS_CALLBACKS } from '../utils/instance/shared-callbacks'
 import { TRANSITION_ATTRIBUTE } from '../utils/markers'
 import type { WithReducedMotion } from '../utils/reduced-motion'
 import { toEngine, type TransitionEngine, type TransitionParams } from './engine'
@@ -41,12 +41,16 @@ export interface TransitionRunnerOptions {
   onEnd?: (el: StyledElement) => void
 }
 
+export const byDomOrder = (a: Element, b: Element) =>
+  a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+
 const isStyled = (el: Element): el is StyledElement => el instanceof HTMLElement || el instanceof SVGElement
 
 export function createTransitionRunner(options: TransitionRunnerOptions) {
   const running = new Map<StyledElement, { animation: Running, end: () => void }>()
   const entering: StyledElement[] = []
   const leaving: StyledElement[] = []
+  let enteringSorted = false
 
   function addToBatch(batch: StyledElement[], els: Element[]) {
     if (!batch.length) queueMicrotask(() => (batch.length = 0))
@@ -74,10 +78,10 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
       const params = options.withReducedMotion(resolved.params)
       const animation = waapi.animate(el, {
         ...params,
-        onComplete(self) {
-          params.onComplete?.(self)
-          end()
-        },
+        onComplete: mergeCallbacks(
+          () => params.onComplete,
+          end,
+        ),
       })
       if (!animation.animations.length) end()
       return animation
@@ -85,14 +89,16 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
     const params = options.withReducedMotion(resolved.params)
     return animate(el, {
       ...params,
-      onComplete(self) {
-        params.onComplete?.(self)
-        end()
-      },
-      onPause(self) {
-        params.onPause?.(self)
-        if (self.cancelled) end()
-      },
+      onComplete: mergeCallbacks(
+        () => params.onComplete,
+        end,
+      ),
+      onPause: mergeCallbacks(
+        () => params.onPause,
+        (self) => {
+          if (self.cancelled) end()
+        },
+      ),
     })
   }
 
@@ -123,9 +129,14 @@ export function createTransitionRunner(options: TransitionRunnerOptions) {
 
   const hooks: BaseTransitionProps<Element> = {
     onBeforeEnter(el) {
+      enteringSorted = false
       addToBatch(entering, [el])
     },
     onEnter(el, done) {
+      if (!enteringSorted) {
+        entering.sort(byDomOrder)
+        enteringSorted = true
+      }
       run(el, options.enter(), entering, done, false)
     },
     onLeave(el, done) {

@@ -5,6 +5,7 @@ export type ExampleAction = {
   label: string
   run: () => void
   active?: boolean
+  runAfterMs?: number
 }
 
 export type ExampleSlider = {
@@ -31,9 +32,31 @@ const props = withDefaults(defineProps<{
 
 const statusEl = useTemplateRef('statusEl')
 
-if (props.scrambleStatus) {
+const runsItself = computed(() => props.actions?.some(action => action.runAfterMs))
+const runningAction = ref<ExampleAction>()
+const statusText = computed(() => runsItself.value ? runningAction.value?.label : props.status)
+let nextRun: ReturnType<typeof setTimeout> | undefined
+
+function runInTurn(index: number) {
+  const action = props.actions?.[index]
+  if (!props.actions || !action) return
+  if (!document.hidden) {
+    runningAction.value = action
+    action.run()
+  }
+  const nextIndex = (index + 1) % props.actions.length
+  const waitMs = props.actions[nextIndex]?.runAfterMs
+  if (waitMs) nextRun = setTimeout(() => runInTurn(nextIndex), waitMs)
+}
+
+onMounted(() => {
+  if (runsItself.value) runInTurn(0)
+})
+onBeforeUnmount(() => clearTimeout(nextRun))
+
+if (props.scrambleStatus || runsItself.value) {
   useScrambleText(statusEl, {}, () => ({
-    text: props.status ?? '',
+    text: statusText.value ?? '',
     duration: 500,
     ease: 'outQuad',
   }))
@@ -76,11 +99,11 @@ function onSliderInput(event: Event, slider: ExampleSlider) {
     <slot />
 
     <div
-      v-if="actions?.length || slider || status"
+      v-if="actions?.length || slider || statusText"
       class="flex flex-wrap gap-3 items-center justify-between text-xs"
     >
       <div
-        v-if="actions?.length"
+        v-if="actions?.length && !runsItself"
         class="flex flex-wrap gap-2"
       >
         <button
@@ -95,11 +118,11 @@ function onSliderInput(event: Event, slider: ExampleSlider) {
       </div>
 
       <span
-        v-if="status"
+        v-if="statusText"
         ref="statusEl"
         class="font-mono text-primary/70"
       >
-        {{ status }}
+        {{ statusText }}
       </span>
 
       <input

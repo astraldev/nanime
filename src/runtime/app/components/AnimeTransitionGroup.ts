@@ -7,8 +7,8 @@ import { useComponentDefaults } from '../utils/component-defaults'
 import { watchDeps } from '../utils/deps'
 import { markLayoutAnimations } from '../utils/layout-animations'
 import { useReducedMotion } from '../utils/reduced-motion'
-import { MOVE_CLASS } from '../utils/markers'
-import { createTransitionRunner } from '../transitions/runner'
+import { MOVE_CLASS, TRANSITION_GROUP_ATTRIBUTE } from '../utils/markers'
+import { byDomOrder, createTransitionRunner } from '../transitions/runner'
 import { useTransitionStyles } from '../transitions/resolve'
 import { transitionGroupStyle } from '../transitions/styles/group'
 import type { TransitionParams } from '../transitions/engine'
@@ -186,7 +186,7 @@ export default defineComponent(
       leaving.forEach(([key]) => mounted.delete(key))
       return leaving
         .map(([, el]) => el)
-        .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
+        .sort(byDomOrder)
     }
 
     let keys: VNode['key'][] = []
@@ -206,6 +206,7 @@ export default defineComponent(
       return h(
         TransitionGroup,
         {
+          [TRANSITION_GROUP_ATTRIBUTE]: '',
           tag: parseOption(props, 'tag') ?? 'div',
           css: false,
           moveClass: MOVE_CLASS,

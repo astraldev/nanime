@@ -46,7 +46,13 @@ It takes the props in [transition.md](transition.md) except `mode`, with its own
 - A leave, a move and an enter in the same update all start together. To
   let the new item appear after the others have made room, give the enter
   a `delay` about as long as the leave. The enter's start values apply at
-  once, so the item stays hidden while it waits.
+  once, so the item stays hidden while it waits. To replace every item at once,
+  see [Replacing every item at once](#replacing-every-item-at-once).
+- `moveAnimation` passes on only `duration`, `delay` and `ease`, not other
+  layout options such as `swapAt`. An item whose own size changes fades out and
+  back as it moves. To keep its text visible, use `<AnimeLayoutGroup>` with
+  `layoutOptions: { swapAt: { opacity: 1 } }`
+  ([layout-group.md](layout-group.md)).
 
 ### Pass `deps`
 
@@ -95,3 +101,50 @@ each nested element rather than each item. An item holding five elements
 adds five steps, and the text trails behind its own item. Leave the move
 unstaggered for items with content, or keep the step to a few
 milliseconds.
+
+### Replacing every item at once
+
+When every item changes at once, such as the next page of results, the new
+items should wait until the old ones have left. The group has no `mode`, so
+delay the enter by the time the whole leave takes. That is the leave
+duration plus one stagger step for each item after the first:
+
+```vue
+<script setup lang="ts">
+import { stagger } from '#nanime/utils'
+
+interface Item { id: number, label: string }
+
+const items = ref<Item[]>([])
+const enterStart = ref(0)
+
+function showPage(page: Item[]) {
+  enterStart.value = 200 + 40 * Math.max(0, items.value.length - 1)
+  items.value = page
+}
+
+function addItem(item: Item) {
+  enterStart.value = 0
+  items.value.push(item)
+}
+</script>
+
+<template>
+  <AnimeTransitionGroup
+    tag="ul"
+    class="relative"
+    :move-animation="false"
+    :leave-animation="{ opacity: 0, duration: 200, delay: stagger(40) }"
+    :enter-animation="{ opacity: [0, 1], duration: 250, delay: stagger(80, { start: enterStart }) }"
+  >
+    <li v-for="item in items" :key="item.id">{{ item.label }}</li>
+  </AnimeTransitionGroup>
+</template>
+```
+
+- Reset `enterStart` to `0` when adding a single item. Otherwise that item
+  also waits, although nothing is leaving.
+- An item whose key is in both the old and the new list stays mounted. It
+  neither leaves nor enters.
+- The group keeps leaving items in the DOM until their leave ends, so don't
+  keep a copy of the old list.

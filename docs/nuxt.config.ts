@@ -1,3 +1,16 @@
+const staticDocRule = {
+  prerender: true,
+  headers: {
+    'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
+  },
+}
+
+const immutableAssetRule = {
+  headers: {
+    'Cache-Control': 'public, max-age=31536000, immutable',
+  },
+}
+
 export default defineNuxtConfig({
   extends: ['docus'],
   modules: ['nanime'],
@@ -19,13 +32,6 @@ export default defineNuxtConfig({
           tagPosition: 'head',
           innerHTML: '(function(){var c=[\'red\',\'corail\',\'orange\',\'yellow\',\'citrus\',\'lime\',\'green\',\'turquoise\',\'cyan\',\'sky\',\'sega\',\'king\',\'indigo\',\'lavender\',\'purple\',\'magenta\',\'pink\'];document.documentElement.style.setProperty(\'--color-primary\',\'var(--hex-\'+c[Math.floor(Math.random()*c.length)]+\'-1)\')})()',
         },
-        {
-          tagPosition: 'head',
-          innerHTML: '(function(){var d=document.documentElement;if(!document.fonts)return;d.classList.add(\'fonts-wait\');var done=function(){d.classList.remove(\'fonts-wait\')};setTimeout(done,1500);document.addEventListener(\'DOMContentLoaded\',function(){Promise.all([400,500,600,700].map(function(w){return document.fonts.load(w+\' 1em Geom\')})).then(done,done)})})()',
-        },
-      ],
-      style: [
-        { innerHTML: '.fonts-wait body{visibility:hidden}' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
@@ -39,6 +45,7 @@ export default defineNuxtConfig({
   site: {
     name: 'nanime',
     url: 'https://nanimejs.netlify.app',
+    description: 'Anime.js v5 composables and components for Nuxt and Vue 3: SSR-safe animations, WAAPI, timelines, layout, scroll, drag and text',
   },
   mdc: {
     highlight: {
@@ -46,6 +53,22 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/_nuxt/**': immutableAssetRule,
+    '/_og/**': immutableAssetRule,
+    '/media/**': immutableAssetRule,
+    '/': staticDocRule,
+    '/getting-started/**': staticDocRule,
+    '/composables/**': staticDocRule,
+    '/components/**': staticDocRule,
+    '/guides/**': staticDocRule,
+    '/comparisons/**': staticDocRule,
+    '/changes/**': staticDocRule,
+    '/showcase/**': staticDocRule,
+    '/raw/**': staticDocRule,
+    '/llms.txt': staticDocRule,
+    '/llms-full.txt': staticDocRule,
+    '/sitemap.xml': staticDocRule,
+    '/robots.txt': staticDocRule,
     '/composables': { redirect: { to: '/composables/introduction', statusCode: 301 } },
     '/getting-started': { redirect: { to: '/getting-started/introduction', statusCode: 301 } },
     '/guides': { redirect: { to: '/guides/configuration', statusCode: 301 } },
@@ -77,7 +100,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/404.html'],
+      routes: ['/', '/404.html', '/sitemap.xml', '/robots.txt'],
       crawlLinks: true,
       failOnError: false,
     },
@@ -97,8 +120,101 @@ export default defineNuxtConfig({
       for (const chunk of Object.values(manifest)) chunk.prefetch = false
     },
   },
+  fonts: {
+    defaults: {
+      subsets: ['latin'],
+      weights: [400, 500, 600, 700],
+      styles: ['normal'],
+    },
+    families: [
+      {
+        name: 'Geom',
+        weights: ['400 700'],
+        styles: ['normal', 'italic'],
+        subsets: ['latin'],
+        preload: true,
+      },
+      {
+        name: 'Fira Code',
+        weights: ['400 700'],
+        styles: ['normal'],
+        subsets: ['latin'],
+      },
+    ],
+  },
   icon: {
     customCollections: [{ prefix: 'nanime', dir: './app/assets/icons' }],
+    aliases: {
+      'lucide-alert-circle': 'hugeicons:alert-circle',
+      'lucide-arrow-down': 'hugeicons:arrow-down-02',
+      'lucide-arrow-left': 'hugeicons:arrow-left-02',
+      'lucide-arrow-right': 'hugeicons:arrow-right-02',
+      'lucide-arrow-up': 'hugeicons:arrow-up-02',
+      'lucide-arrow-up-right': 'hugeicons:arrow-up-right-01',
+      'lucide-book-open': 'hugeicons:book-open-01',
+      'lucide-box': 'hugeicons:cube',
+      'lucide-brain': 'hugeicons:brain',
+      'lucide-check': 'hugeicons:tick-02',
+      'lucide-check-circle': 'hugeicons:checkmark-circle-02',
+      'lucide-chevron-down': 'hugeicons:arrow-down-01',
+      'lucide-chevron-left': 'hugeicons:arrow-left-01',
+      'lucide-chevron-right': 'hugeicons:arrow-right-01',
+      'lucide-chevron-up': 'hugeicons:arrow-up-01',
+      'lucide-chevrons-left': 'hugeicons:arrow-left-double',
+      'lucide-chevrons-right': 'hugeicons:arrow-right-double',
+      'lucide-circle-alert': 'hugeicons:alert-circle',
+      'lucide-circle-check': 'hugeicons:checkmark-circle-02',
+      'lucide-circle-x': 'hugeicons:cancel-circle',
+      'lucide-cloud': 'hugeicons:cloud',
+      'lucide-code': 'hugeicons:source-code',
+      'lucide-copy': 'hugeicons:copy-01',
+      'lucide-copy-check': 'hugeicons:copy-check',
+      'lucide-download': 'hugeicons:download-01',
+      'lucide-ellipsis': 'hugeicons:more-horizontal',
+      'lucide-eye': 'hugeicons:view',
+      'lucide-eye-off': 'hugeicons:view-off',
+      'lucide-file': 'hugeicons:file-01',
+      'lucide-file-text': 'hugeicons:file-02',
+      'lucide-folder': 'hugeicons:folder-01',
+      'lucide-folder-open': 'hugeicons:folder-open',
+      'lucide-grip-vertical': 'hugeicons:grip-vertical',
+      'lucide-hash': 'hugeicons:hashtag',
+      'lucide-history': 'hugeicons:clock-arrow-up',
+      'lucide-info': 'hugeicons:information-circle',
+      'lucide-layout-template': 'hugeicons:layout-01',
+      'lucide-lightbulb': 'hugeicons:idea-01',
+      'lucide-link': 'hugeicons:link-01',
+      'lucide-list-x': 'hugeicons:list-x',
+      'lucide-loader-circle': 'hugeicons:loading-03',
+      'lucide-menu': 'hugeicons:menu-01',
+      'lucide-message-circle-question': 'hugeicons:message-question',
+      'lucide-minus': 'hugeicons:minus-sign',
+      'lucide-monitor': 'hugeicons:computer',
+      'lucide-moon': 'hugeicons:moon-02',
+      'lucide-newspaper': 'hugeicons:news-01',
+      'lucide-palette': 'hugeicons:paint-board',
+      'lucide-panel-left-close': 'hugeicons:panel-left-close',
+      'lucide-panel-left-open': 'hugeicons:panel-left-open',
+      'lucide-panel-right-close': 'hugeicons:panel-right-close',
+      'lucide-pen': 'hugeicons:pencil-edit-01',
+      'lucide-pencil': 'hugeicons:pencil-edit-01',
+      'lucide-plus': 'hugeicons:plus-sign',
+      'lucide-rocket': 'hugeicons:rocket-01',
+      'lucide-rotate-ccw': 'hugeicons:refresh',
+      'lucide-search': 'hugeicons:search-01',
+      'lucide-smile': 'hugeicons:smile',
+      'lucide-sparkles': 'hugeicons:sparkles',
+      'lucide-square': 'hugeicons:square',
+      'lucide-square-function': 'hugeicons:source-code-square',
+      'lucide-star': 'hugeicons:star',
+      'lucide-sun': 'hugeicons:sun-03',
+      'lucide-terminal': 'hugeicons:computer-terminal-01',
+      'lucide-text-align-start': 'hugeicons:text-align-left',
+      'lucide-trash': 'hugeicons:delete-02',
+      'lucide-triangle-alert': 'hugeicons:alert-02',
+      'lucide-upload': 'hugeicons:upload-01',
+      'lucide-x': 'hugeicons:cancel-01',
+    },
     clientBundle: {
       scan: true,
       icons: [
@@ -118,6 +234,11 @@ export default defineNuxtConfig({
   },
   llms: {
     domain: 'https://nanimejs.netlify.app',
+    title: 'nanime',
+    description: 'Anime.js v5 and v4 composables and components for Nuxt and standalone Vue 3 (nanime/vue). SSR-safe, auto-imported in Nuxt, zero @vueuse/core dependency, with WAAPI, timelines, timers, layout (FLIP), scroll, drag, split/scramble text, SVG proxies, transitions, presets, rebuild keepTime/keepValue, and reduced motion.',
+  },
+  robots: {
+    disallow: ['/playground', '/playground/'],
   },
   sitemap: {
     autoLastmod: true,

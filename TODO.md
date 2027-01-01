@@ -1,5 +1,6 @@
 # Todo
 
 - [ ] SVG utils
-- [ ] `useAnimeTimer` composable. `createTimer` is only available from `#nanime/utils` and has to be reverted by hand on unmount.
-- [ ] Decide whether `useAnimatable` setters are buffered until mount, as `useAnimeLayout` does with `createBufferedProxy`, so callers can drop `?.`. Setter calls with no argument are getters and can't be queued.
+- [ ] When Nuxt 5 is stable, say in the docs that nanime supports it
+  - Update the version requirement in the introduction, the installation page and the README.
+  - Add the `nuxt5` keyword to `package.json`.

@@ -63,3 +63,22 @@ one's size once the leave ends.
   </div>
 </template>
 ```
+
+## Animate what is inside the element
+
+The props animate only the element itself. To stagger its children, call
+`useAnimate` in the component that renders them. That component mounts on every
+enter, so the children animate each time:
+
+```ts
+import { stagger } from '#nanime/utils'
+
+const list = useTemplateRef('list')
+
+useAnimate(
+  () => list.value ? [...list.value.children] : [],
+  { opacity: [0, 1], y: [12, 0], delay: stagger(40) },
+)
+```
+
+With `v-show` the component stays mounted, so the children animate only once.
